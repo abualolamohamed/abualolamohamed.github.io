@@ -17,201 +17,218 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a1324; --bg2:#0e1a30; --card:#122241; --line:#1f3560;
-    --text:#ffffff; --muted:#b4c0d6; --accent:#4FC3F7; --accent2:#4FC3F7;
+    --bg:#0a1324; --bg0:#060d1b; --text:#ffffff; --muted:#b0bdd4; --accent:#4FC3F7;
     --head:'Noto Naskh Arabic','Geeza Pro','Cairo',serif;
-    --radius:18px;
+    --glass:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(79,195,247,.06));
+    --edge:linear-gradient(150deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 35%,rgba(79,195,247,.10) 65%,rgba(79,195,247,.55));
+    --blur:blur(22px) saturate(160%);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;line-height:1.75}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{margin:0;overflow-x:hidden;background:var(--bg0);color:var(--text);font-family:'Cairo',system-ui,sans-serif;line-height:1.75}
   html[lang=en] body{font-family:'Inter','Cairo',system-ui,sans-serif;line-height:1.65}
   a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-
-  /* language visibility */
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
   html[lang=ar] [lang=en]{display:none!important}
   html[lang=en] [lang=ar]{display:none!important}
 
-  header{position:sticky;top:0;z-index:10;background:rgba(10,19,36,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+  /* background light the glass sits on */
+  .aura{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 800px at 50% -10%,#0f2142,var(--bg0) 70%)}
+  .aura i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.6}
+  .aura i:nth-child(1){width:560px;height:560px;top:-120px;left:-140px;background:#1f8fd0;animation:drift 26s ease-in-out infinite alternate}
+  .aura i:nth-child(2){width:520px;height:520px;top:40%;right:-180px;background:#2a3fc0;opacity:.45;animation:drift 32s ease-in-out infinite alternate-reverse}
+  .aura i:nth-child(3){width:420px;height:420px;bottom:-160px;left:30%;background:#4FC3F7;opacity:.28;animation:drift 38s ease-in-out infinite alternate}
+  .aura::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @keyframes drift{to{transform:translate(80px,60px) scale(1.12)}}
+
+  /* glass building block: gradient hairline edge + frosted fill + top highlight */
+  .g{position:relative;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-radius:26px;
+     box-shadow:0 30px 80px -30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14)}
+  .g::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--edge);pointer-events:none;
+     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+
+  header{position:sticky;top:12px;z-index:30;margin:12px 0 0}
+  header .g{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 10px 0 22px;border-radius:999px}
+  html[lang=en] header .g{padding:0 22px 0 10px}
   .brand{font-weight:800;font-size:1.25rem;text-decoration:none;white-space:nowrap}
   .brand b{color:var(--accent)}
-  nav.menu{display:flex;gap:22px}
-  nav.menu a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+  nav.menu{display:flex;gap:24px}
+  nav.menu a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;transition:color .2s}
   nav.menu a:hover{color:var(--text)}
-  .lang{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
-  @media (max-width:720px){nav.menu{display:none}}
+  .lang{border:0;color:var(--text);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+  @media (max-width:760px){nav.menu{display:none}}
 
-  .hero{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden;
-        background:radial-gradient(700px 420px at 20% 50%,rgba(79,195,247,.10),transparent 70%),linear-gradient(90deg,#0a1324 0%,#0f1d36 100%)}
-  .hero .person{position:absolute;top:0;right:0;height:100%;width:56%;
-        background:url(person.jpg) left center/cover no-repeat;
-        -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
-  .hero .wrap{position:relative;width:100%}
-  .hero .text{max-width:500px;text-align:center;margin-left:0;margin-right:auto}
-  h1{font-family:var(--head);font-size:clamp(3rem,8vw,5.2rem);line-height:1.1;margin:0 0 10px;font-weight:700;
-     text-shadow:0 4px 14px rgba(0,0,0,.55)}
-  html[lang=en] h1{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(2.6rem,7vw,4.4rem)}
-  .slogan{font-family:var(--head);color:var(--accent);font-size:clamp(1.4rem,3.4vw,2rem);margin:0 0 14px;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+  /* hero */
+  .hero{padding:64px 0 70px}
+  .hg{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .photo{position:relative;border-radius:38px;padding:8px}
+  .photo img{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:64% 18%;border-radius:31px}
+  .photo::after{content:"";position:absolute;inset:-40px;z-index:-1;border-radius:60px;background:radial-gradient(closest-side,rgba(79,195,247,.35),transparent)}
+  .badge{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:20px}
+  .badge.views{bottom:30px;inset-inline-start:-28px}
+  .badge.views b{font-family:'Inter',sans-serif;font-size:1.55rem;color:var(--accent);line-height:1;direction:ltr}
+  .badge.views span{font-size:.84rem;color:var(--muted);line-height:1.4}
+  .badge.live{top:30px;inset-inline-end:-28px;border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem}
+  .badge.live i{width:8px;height:8px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 5px rgba(62,224,122,.2)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;color:var(--accent);font-weight:700;font-size:.9rem;margin:0 0 6px;background:rgba(79,195,247,.08);box-shadow:inset 0 0 0 1px rgba(79,195,247,.35)}
+  .kicker::before{content:"✦"}
+  h1{font-family:var(--head);font-size:clamp(3.4rem,8vw,6.2rem);line-height:1.08;margin:10px 0 4px;font-weight:700;
+     background:linear-gradient(180deg,#fff 35%,#bfe9fb);-webkit-background-clip:text;background-clip:text;color:transparent}
+  html[lang=en] h1{font-family:'Inter',sans-serif;font-weight:800;font-size:clamp(2.8rem,7vw,4.8rem)}
+  h1 .s{background:linear-gradient(180deg,#9be0ff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .slogan{font-family:var(--head);color:var(--accent);font-size:clamp(1.4rem,3.2vw,2rem);margin:0 0 12px}
   html[lang=en] .slogan{font-family:'Inter',sans-serif;font-weight:800}
-  .lead{font-size:1.12rem;color:#e6ebf4;margin:0 auto 6px}
-  .eyebrow{color:var(--muted);margin:0 0 26px;font-weight:600}
-  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700}
-  .btn.primary{background:var(--accent);color:#06202c}
-  .btn.ghost{border:1px solid rgba(255,255,255,.35);background:rgba(10,19,36,.45)}
-  @media (max-width:820px){
-    .hero{min-height:auto;display:block;padding:0 0 40px}
-    .hero .person{position:relative;width:100%;height:320px;background-position:60% center;
-        -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 40%);mask-image:linear-gradient(0deg,transparent 0%,#000 40%)}
-    .hero .text{max-width:none;margin:-30px auto 0}
+  .lead{font-size:1.14rem;color:#dfe6f2;margin:0 0 4px;max-width:480px}
+  .eyebrow{color:var(--muted);margin:0 0 28px;font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:800;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(180deg,#86d9fc,#3ab4ec);color:#04202d;box-shadow:0 12px 34px -10px rgba(79,195,247,.8),inset 0 1px 0 rgba(255,255,255,.55)}
+  .btn.ghost{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .feat{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px}
+  .feat span{display:flex;align-items:center;gap:7px;color:#d3dcea;font-weight:600;font-size:.92rem}
+  .feat svg{width:20px;height:20px;color:var(--accent)}
+  .reveal{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}.aura i{animation:none}}
+  @media (max-width:860px){
+    .hero{padding:26px 0 40px}
+    .hg{grid-template-columns:1fr;gap:28px}
+    .photo{order:-1;max-width:460px;width:100%;margin:0 auto}
+    .badge.views{inset-inline-start:14px;bottom:20px}.badge.live{inset-inline-end:14px;top:20px}
+    .hero .text{text-align:center}.lead{margin-inline:auto}.btns,.feat{justify-content:center}
   }
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  section.alt{background:var(--bg2)}
-  h2{font-family:var(--head);font-size:clamp(1.8rem,3.8vw,2.4rem);margin:0 0 10px}
-  html[lang=en] h2{font-family:'Inter',sans-serif}
-  h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--accent);margin-top:10px}
-  .sub{color:var(--muted);margin:0 0 32px;max-width:680px}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .card h3{margin:0 0 6px;font-size:1.1rem}
-  .card p{margin:0;color:var(--muted)}
-  .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(79,195,247,.12);color:var(--accent);margin-bottom:14px}
-  .ic svg{width:24px;height:24px}
-  .logos{display:flex;gap:10px;margin-bottom:10px}
-  .logos svg{width:36px;height:36px;display:block}
 
-  .steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .steps .card::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(79,195,247,.15);color:var(--accent);font-weight:800;margin-bottom:10px}
+  section{padding:70px 0}
+  .eyeb{color:var(--accent);font-weight:700;letter-spacing:.04em;font-size:.92rem}
+  h2{font-family:var(--head);font-size:clamp(2rem,4.2vw,3rem);margin:4px 0 12px;line-height:1.25}
+  html[lang=en] h2{font-family:'Inter',sans-serif;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 34px;max-width:680px}
 
-  .platforms a{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700}
-  .platforms a span.h{margin-inline-start:auto}
-  .platforms a>span[lang]{white-space:nowrap}
-  .pl{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
-  .pl svg{width:22px;height:22px}
-  .platforms a span.h{color:var(--muted);font-weight:400;font-size:.9rem;direction:ltr}
-  .platforms a:hover{border-color:var(--accent)}
+  /* numbers */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:34px 16px;text-align:center}
+  .stat+.stat{border-inline-start:1px solid rgba(255,255,255,.08)}
+  .stat b{display:block;font-family:'Inter',sans-serif;font-size:clamp(2.2rem,5vw,3.3rem);font-weight:800;line-height:1.1;direction:ltr;
+     background:linear-gradient(180deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-weight:600;font-size:.95rem}
+  @media (max-width:720px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-inline-start:0}.stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}}
 
-  .contact .card a{text-decoration:none;font-weight:700;color:var(--accent);direction:ltr;display:inline-block}
-  .contact .card a.btn{color:#fff;direction:inherit}
-  .todo{border:1px dashed var(--accent);color:var(--accent);border-radius:10px;padding:2px 10px;font-size:.85rem;display:inline-block}
+  .about{padding:34px 36px;font-size:1.1rem;color:#dce4f1}
+  .about p{margin:0}
 
-  .eps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:820px}
-  .ep{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,border-color .2s}
-  .ep:hover{transform:translateY(-3px);border-color:var(--accent)}
+  /* topics with visible episodes */
+  .topics{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+  .topic{padding:28px}
+  .th{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
+  .th .no{flex:none;width:56px;height:56px;border-radius:17px;display:grid;place-items:center;font-family:'Inter',sans-serif;font-weight:800;color:var(--accent);
+     background:linear-gradient(160deg,rgba(79,195,247,.22),rgba(79,195,247,.05));box-shadow:inset 0 0 0 1px rgba(79,195,247,.4)}
+  .th h3{font-family:var(--head);font-size:clamp(1.35rem,2.8vw,1.75rem);margin:0;line-height:1.35}
+  html[lang=en] .th h3{font-family:'Inter',sans-serif;font-weight:800}
+  .th p{margin:2px 0 0;color:var(--muted)}
+  .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(79,195,247,.55) rgba(255,255,255,.06)}
+  .row::-webkit-scrollbar{height:6px}.row::-webkit-scrollbar-thumb{background:rgba(79,195,247,.55);border-radius:6px}.row::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:6px}
+  .ec{flex:0 0 152px;scroll-snap-align:start;display:block;text-decoration:none;border-radius:18px;padding:6px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .25s,box-shadow .25s,background .25s}
+  .ec[href]:hover{transform:translateY(-4px);background:rgba(79,195,247,.08);box-shadow:inset 0 0 0 1px rgba(79,195,247,.55),0 18px 40px -18px rgba(79,195,247,.6)}
+  .ec .im{position:relative;border-radius:13px;overflow:hidden;aspect-ratio:9/16;background:#0e1a30}
+  .ec img{display:block;width:100%;height:100%;object-fit:cover}
+  .ec .pl{position:absolute;bottom:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(10,19,36,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+  .ec .pl svg{width:12px;height:12px;fill:#fff}
+  .ec .t{display:block;padding:9px 6px 4px;font-weight:700;font-size:.9rem;line-height:1.4;color:#e8eef7}
+  .ec.soon{cursor:default}
+  .ec.soon img{filter:grayscale(.5) brightness(.55) blur(1px)}
+  .ec.soon .pl{display:none}
+  .ec.soon .im::after{content:"قريبًا";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:5px 14px;border-radius:999px;font-weight:800;font-size:.85rem;color:#04202d;background:var(--accent)}
+  html[lang=en] .ec.soon .im::after{content:"Soon"}
+  .ec.soon .t{color:var(--muted)}
+  @media (max-width:640px){
+    .topic{padding:20px 0 20px 0}
+    .th{padding:0 20px}
+    .row{scrollbar-width:none;padding:2px 20px 4px;scroll-padding:0 20px}
+    .row::-webkit-scrollbar{display:none}
+    .ec{flex-basis:40%}
+  }
+
+  /* from -> to */
+  .ft{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+  .ft div{display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:20px}
+  .ft .no{font-family:'Inter',sans-serif;color:var(--accent);font-weight:700}
+  .ft .from{color:var(--muted);font-weight:600;text-decoration:line-through;text-decoration-color:rgba(79,195,247,.5)}
+  .ft .arr{color:var(--accent);font-weight:800}
+  html[lang=ar] .ft .arr{transform:scaleX(-1);display:inline-block}
+  .ft .to{font-family:var(--head);font-size:1.35rem;font-weight:700}
+  html[lang=en] .ft .to{font-family:'Inter',sans-serif;font-size:1.1rem}
+  @media (max-width:640px){.ft{grid-template-columns:1fr}}
+
+  /* most-watched carousel */
+  .eps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px}
+  .eps::-webkit-scrollbar{display:none}
+  .ep{flex:0 0 calc((100% - 64px)/4.4);scroll-snap-align:start;display:block;text-decoration:none;border-radius:24px;padding:8px;transition:transform .25s}
+  .ep:hover{transform:translateY(-4px)}
+  .ep .im{position:relative;border-radius:18px;overflow:hidden}
   .ep img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
-  .ep div{padding:14px 18px}
-  .ep h3{margin:0 0 2px;font-size:1.05rem}
-  .ep p{margin:0;color:var(--muted);font-size:.9rem}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-  .btn.wa{background:#1DA851;color:#fff}
-  .num{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:1.15rem;color:var(--text)}
-  .fab{position:fixed;bottom:20px;left:20px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-  .fab svg{width:30px;height:30px;fill:#fff}
+  .ep .rk{position:absolute;top:10px;inset-inline-start:10px;font-family:'Inter',sans-serif;font-weight:800;font-size:.8rem;padding:4px 11px;border-radius:999px;background:rgba(10,19,36,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+  .ep .tx{padding:12px 10px 8px}
+  .ep h3{margin:0 0 2px;font-size:1.05rem;line-height:1.4}
+  .ep p{margin:0;color:var(--muted);font-size:.88rem}
+  @media (max-width:860px){.ep{flex-basis:42%}}
+  @media (max-width:560px){.ep{flex-basis:64%}}
+  .car-nav{display:flex;align-items:center;gap:12px;margin-top:18px}
+  .car-nav .track{flex:1;height:3px;background:rgba(255,255,255,.1);position:relative;border-radius:3px;overflow:hidden}
+  .car-nav .track i{position:absolute;inset:0 auto 0 0;width:30%;background:var(--accent);border-radius:3px}
+  html[lang=ar] .car-nav .track i{inset:0 0 0 auto}
+  .car-nav button{width:46px;height:46px;border-radius:50%;border:0;color:var(--text);font-size:1.2rem;cursor:pointer;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .car-nav button:hover{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+
+  /* journey */
+  .tl{position:relative;padding:30px 30px 6px;padding-inline-start:58px}
+  .tl::before{content:"";position:absolute;top:40px;bottom:40px;inset-inline-start:36px;width:2px;background:linear-gradient(180deg,var(--accent),rgba(79,195,247,.1))}
+  .tl div{position:relative;padding:0 0 24px}
+  .tl div::before{content:"";position:absolute;inset-inline-start:-29px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl div.now::before{background:var(--accent);box-shadow:0 0 0 6px rgba(79,195,247,.2)}
+  .tl time{color:var(--accent);font-weight:700;font-size:.9rem;direction:ltr;unicode-bidi:isolate}
+  .tl h3{margin:2px 0 2px;font-size:1.1rem}
+  .tl p{margin:0;color:var(--muted)}
+
+  /* platforms + contact */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .platforms a{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;padding:20px 22px;border-radius:22px;transition:transform .2s}
+  .platforms a:hover{transform:translateY(-3px)}
+  .platforms a span.h{margin-inline-start:auto;color:var(--muted);font-weight:400;font-size:.9rem;direction:ltr}
+  .platforms a>span[lang]{white-space:nowrap}
+  .pl2{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+  .pl2 svg{width:22px;height:22px}
   .contact-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-  .cc{display:flex;flex-direction:column;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .cc{display:flex;flex-direction:column;gap:18px;padding:24px}
   .cc-head{display:flex;align-items:center;gap:14px}
-  .tile{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+  .tile{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center}
   .tile svg{width:28px;height:28px}
   .tile.wa{background:#25D366}.tile.ph{background:#2f8fd8}
   .tile.ig{background:linear-gradient(45deg,#FEDA75 0%,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5 100%)}
   .cc h3{margin:0;font-size:1.1rem;line-height:1.3}
   .cc .val{margin:2px 0 0;color:var(--muted);font-weight:600;direction:ltr;unicode-bidi:isolate;text-align:start}
   html[lang=ar] .cc .val{text-align:right}
-  .cc .btn{margin-top:auto;justify-content:center;width:100%;color:#fff}
+  .cc .btn{margin-top:auto;width:100%;color:#fff}
   .btn.b-wa{background:#1DA851}.btn.b-ph{background:#2f8fd8}.btn.b-ig{background:linear-gradient(45deg,#FA7E1E,#D62976 55%,#962FBF)}
-  footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+  footer{padding:30px 0 40px}
+  footer .g{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:18px 24px;border-radius:20px;color:var(--muted);font-size:.9rem}
   footer a{text-decoration:none}
   footer a:hover{color:var(--text)}
 
-  /* --- 2026-11-24 redesign --- */
-  .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;letter-spacing:.04em;font-size:.9rem;margin:0 0 14px}
-  .kicker::before{content:"";width:34px;height:1px;background:var(--accent)}
-  .reveal{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-  .d1{animation-delay:.12s}.d2{animation-delay:.3s}.d3{animation-delay:.48s}.d4{animation-delay:.66s}.d5{animation-delay:.84s}
-  @keyframes rise{to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.reveal{animation:none;opacity:1;transform:none}}
-  .feat{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
-  .feat span{display:flex;align-items:center;gap:8px;color:#dfe6f2;font-weight:600;font-size:.95rem}
-  .feat svg{width:22px;height:22px;color:var(--accent)}
-  /* numbers */
-  .stats{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
-  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center;background:linear-gradient(180deg,rgba(79,195,247,.06),transparent)}
-  .stat b{display:block;font-family:'Inter',sans-serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:800;color:var(--accent);direction:ltr;line-height:1.1}
-  .stat span{color:var(--muted);font-weight:600;font-size:.95rem}
-  /* topics accordion */
-  .acc{border-top:1px solid var(--line)}
-  .acc details{border-bottom:1px solid var(--line)}
-  .acc summary{list-style:none;display:flex;align-items:center;gap:18px;padding:20px 4px;cursor:pointer}
-  .acc summary::-webkit-details-marker{display:none}
-  .acc .no{font-family:'Inter',sans-serif;color:var(--accent);font-weight:600;min-width:2.2em}
-  .acc .tt{font-family:var(--head);font-size:clamp(1.25rem,2.8vw,1.6rem);font-weight:700;flex:1}
-  html[lang=en] .acc .tt{font-family:'Inter',sans-serif}
-  .acc .pm{width:28px;height:28px;position:relative;flex:none}
-  .acc .pm::before,.acc .pm::after{content:"";position:absolute;inset:13px 3px auto;height:2px;background:var(--text);transition:transform .3s}
-  .acc .pm::after{transform:rotate(90deg)}
-  .acc details[open] .pm::after{transform:rotate(0)}
-  .acc .body{padding:0 4px 22px;color:var(--muted)}
-  .acc .body p{margin:0 0 12px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chips .chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.88rem;color:#dfe6f2;text-decoration:none;transition:border-color .2s,color .2s}
-  .chips a.chip[href]:hover{border-color:var(--accent);color:var(--accent)}
-  .chips a.chip[href]::after{content:" ↗";color:var(--accent);font-size:.8em}
-  .chips a.chip.soon{opacity:.55;cursor:default}
-  .chips a.chip.soon::after{content:" · قريبًا";font-size:.8em;color:var(--muted)}
-  html[lang=en] .chips a.chip.soon::after{content:" · soon"}
-  /* from -> to */
-  .ft{display:grid;gap:0;border-top:1px solid var(--line)}
-  .ft div{display:grid;grid-template-columns:2.4em 1fr auto 1fr;align-items:center;gap:14px;padding:18px 4px;border-bottom:1px solid var(--line)}
-  .ft .no{font-family:'Inter',sans-serif;color:var(--accent);font-weight:600}
-  .ft .from{color:var(--muted);font-weight:600}
-  .ft .arr{color:var(--accent);font-weight:800}
-  html[lang=ar] .ft .arr{transform:scaleX(-1);display:inline-block}
-  .ft .to{font-family:var(--head);font-size:1.3rem;font-weight:700}
-  html[lang=en] .ft .to{font-family:'Inter',sans-serif;font-size:1.1rem}
-  /* episode carousel */
-  .eps{display:flex!important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:none!important;padding-bottom:4px}
-  .eps::-webkit-scrollbar{display:none}
-  .eps .ep{flex:0 0 calc((100% - 48px)/3.5);scroll-snap-align:start}
-  @media (max-width:820px){.eps .ep{flex-basis:42%}}
-  @media (max-width:560px){.eps .ep{flex-basis:62%}}
-  .car-nav{display:flex;align-items:center;gap:12px;margin-top:18px}
-  .car-nav .track{flex:1;height:2px;background:var(--line);position:relative;border-radius:2px;overflow:hidden}
-  .car-nav .track i{position:absolute;inset:0 auto 0 0;width:30%;background:var(--accent);border-radius:2px}
-  html[lang=ar] .car-nav .track i{inset:0 0 0 auto}
-  .car-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:1.2rem;cursor:pointer}
-  .car-nav button:hover{border-color:var(--accent);color:var(--accent)}
-  /* timeline */
-  .tl{position:relative;padding-inline-start:28px}
-  .tl::before{content:"";position:absolute;inset-block:6px;inset-inline-start:7px;width:2px;background:var(--line)}
-  .tl div{position:relative;padding:0 0 26px}
-  .tl div::before{content:"";position:absolute;inset-inline-start:-27px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-  .tl div.now::before{background:var(--accent)}
-  .tl time{color:var(--accent);font-weight:700;font-size:.9rem;direction:ltr;unicode-bidi:isolate}
-  .tl h3{margin:2px 0 2px;font-size:1.1rem}
-  .tl p{margin:0;color:var(--muted)}
-  /* floating pill (desktop) + bottom bar (mobile) */
-  .pill{position:fixed;bottom:26px;left:92px;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,19,36,.85);backdrop-filter:blur(8px);text-decoration:none;font-weight:700;font-size:.92rem}
+  .pill{position:fixed;bottom:26px;left:92px;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem}
   .pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(79,195,247,.2)}
-  .mbar{display:none}
-  @media (max-width:720px){
-    .pill{display:none}
-    .mbar{display:block;position:fixed;inset:auto 0 0 0;z-index:19;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,19,36,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-    .mbar a{display:block;text-align:center;padding:13px;border-radius:12px;background:var(--accent);color:#06202c;font-weight:800;text-decoration:none}
-    .ft div{grid-template-columns:2em 1fr;row-gap:2px}
-    .ft .arr{display:none!important}
-    .ft .to{grid-column:2}
-    .car-nav button{display:none}
-  }
+  .fab{position:fixed;bottom:20px;left:20px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .fab svg{width:30px;height:30px;fill:#fff}
+  @media (max-width:720px){.pill{display:none}}
 </style>
 </head>
 <body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header>
-  <div class="wrap bar">
+  <div class="wrap"><div class="g">
     <a class="brand" href="#top"><span lang="ar">عيشها <b>صح</b></span><span lang="en">Eishha <b>Sah</b></span></a>
     <nav class="menu">
       <a href="#about"><span lang="ar">نبذة</span><span lang="en">About</span></a>
@@ -221,18 +238,17 @@
       <a href="#contact"><span lang="ar">تواصل</span><span lang="en">Contact</span></a>
     </nav>
     <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span lang="ar">English</span><span lang="en">العربية</span></button>
-  </div>
+  </div></div>
 </header>
 
 <main id="top">
   <div class="hero">
-    <div class="person" role="img" aria-label="Mohamed Abu Al-Ola — محمد أبو العُلا"></div>
-    <div class="wrap">
+    <div class="wrap hg">
       <div class="text">
         <p class="kicker reveal d1"><span lang="ar">منذ نوفمبر ٢٠٢٦ · حلقةٌ كل يوم</span><span lang="en">Since November 2026 · a new episode daily</span></p>
-        <h1 class="reveal d2"><span lang="ar">عيشها صح</span><span lang="en">Eishha <span style="color:var(--accent)">Sah</span></span></h1>
+        <h1 class="reveal d2"><span lang="ar">عيشها صح</span><span lang="en">Eishha <span class="s">Sah</span></span></h1>
         <p class="slogan reveal d3"><span lang="ar">إيمانٌ قويّ + جسمٌ قويّ</span><span lang="en">Strong faith + strong body</span></p>
-        <p class="lead reveal d4"><span lang="ar">القرآن والسنّة… أسلوب حياة</span><span lang="en">The Quran and the Sunnah… a way of life</span></p>
+        <p class="lead reveal d4"><span lang="ar">القرآن والسنّة… أسلوب حياة. فكرةٌ واضحة في أقل من دقيقة، وخطوةٌ عملية تطبّقها في يومك.</span><span lang="en">The Quran and the Sunnah… a way of life. One clear idea in under a minute, and one practical step for your day.</span></p>
         <p class="eyebrow reveal d4"><span lang="ar">محمد أبو العُلا · لايف كوتش</span><span lang="en">Mohamed Abu Al-Ola · Life Coach</span></p>
         <div class="btns reveal d5">
           <a class="btn primary" href="https://www.youtube.com/@Eishhasah0"><span lang="ar">شاهد الحلقات</span><span lang="en">Watch the episodes</span></a>
@@ -240,14 +256,17 @@
         </div>
         <div class="feat reveal d5"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span lang="ar">حلقةٌ يوميًا</span><span lang="en">Daily episode</span></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg><span lang="ar">حديثٌ موثّق</span><span lang="en">Verified hadith</span></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span lang="ar">خطوةٌ عملية</span><span lang="en">Practical step</span></span></div>
       </div>
+      <div class="photo g reveal d2" role="img" aria-label="Mohamed Abu Al-Ola — محمد أبو العُلا">
+        <img src="person.jpg" alt="">
+        <div class="badge live g"><i></i><span lang="ar">حلقة جديدة ٨ م</span><span lang="en">New episode 8 PM</span></div>
+        <div class="badge views g"><b data-count="episodes">0</b><span><span lang="ar">حلقة حتى اليوم<br>على ٤ منصات</span><span lang="en">episodes so far<br>on 4 platforms</span></span></div>
+      </div>
     </div>
   </div>
 
-
-  <section id="numbers">
+  <section id="numbers" style="padding-top:10px">
     <div class="wrap">
-      <p class="kicker"><span lang="ar">القناة بالأرقام</span><span lang="en">The channel in numbers</span></p>
-      <div class="stats">
+      <div class="g stats">
         <div class="stat"><b data-count="episodes">0</b><span><span lang="ar">حلقة حتى اليوم</span><span lang="en">episodes so far</span></span></div>
         <div class="stat"><b data-count="15000" data-plus="1" id="views">0</b><span><span lang="ar">مشاهدة</span><span lang="en">views</span></span></div>
         <div class="stat"><b data-count="4">0</b><span><span lang="ar">منصات</span><span lang="en">platforms</span></span></div>
@@ -258,67 +277,68 @@
 
   <section id="about">
     <div class="wrap">
-      <h2><span lang="ar">نبذة</span><span lang="en">About</span></h2>
-      <p class="sub" style="margin-bottom:0">
+      <span class="eyeb"><span lang="ar">نبذة</span><span lang="en">About</span></span>
+      <h2><span lang="ar">الإيمان… حين يصير عادة</span><span lang="en">Faith, turned into habit</span></h2>
+      <div class="g about"><p>
         <span lang="ar">«عيشها صح» مشروعٌ يقدّمه محمد أبو العُلا، يجمع بين الإيمان والعمل: أن تفهم ما قاله الله ورسوله ﷺ، ثم تحوّله إلى عادةٍ في بيتك وعملك وصحتك وعلاقاتك. لا مواعظ طويلة، بل فكرةٌ واضحة في أقل من دقيقة، وخطوةٌ عملية تطبّقها في يومك.</span>
         <span lang="en">“Live It Right” (Eishha Sah) is a project by Mohamed Abu Al-Ola that brings faith and action together: understand what Allah and His Messenger ﷺ said, then turn it into a habit at home, at work, in your health and in your relationships. No long lectures — one clear idea in under a minute, and one practical step for your day.</span>
-      </p>
-      
+      </p></div>
     </div>
   </section>
 
-  <section id="topics" class="alt">
+  <section id="topics">
     <div class="wrap">
-      <p class="kicker"><span lang="ar">المحاور</span><span lang="en">Topics</span></p>
+      <span class="eyeb"><span lang="ar">المحاور</span><span lang="en">Topics</span></span>
       <h2><span lang="ar">أربعة محاور… منهجٌ واحد</span><span lang="en">Four themes. One way of life.</span></h2>
-      <p class="sub"><span lang="ar">موضوعاتٌ من صميم الحياة اليومية، نتناولها بنور القرآن والسنّة. اضغط على المحور لترى حلقاته.</span><span lang="en">Everyday life, seen in the light of the Quran and the Sunnah. Open a theme to see its episodes.</span></p>
-      <div class="acc">
-        <details open><summary><span class="no"><span lang="ar">٠١</span><span lang="en">01</span></span><span class="tt"><span lang="ar">الإيمان والثقة بالله</span><span lang="en">Faith & trust in Allah</span></span><span class="pm" aria-hidden="true"></span></summary>
-          <div class="body"><p><span lang="ar">حسن الظن، والتوكّل، والرضا بالقضاء والقدر.</span><span lang="en">Good opinion of Allah, reliance on Him, and contentment with His decree.</span></p><div class="chips"><a class="chip" data-from="2026-11-17T18:00:00Z" href="https://www.youtube.com/shorts/5hbil0MABcs"><span lang="ar">«حسن الظن بالله»</span><span lang="en">Thinking well of Allah</span></a><a class="chip" data-from="2026-11-15T18:00:00Z" href="https://www.youtube.com/shorts/HUxpCwfje-E"><span lang="ar">«اعقلها وتوكّل»</span><span lang="en">Tie your camel</span></a><a class="chip" data-from="2026-11-22T18:00:00Z" href="https://www.youtube.com/shorts/wPoNkN6GmjQ"><span lang="ar">«إنت غلبان قوي»</span><span lang="en">You are in need of Allah</span></a><a class="chip" data-from="2026-11-25T18:00:00Z" href="https://www.youtube.com/shorts/kueF5QbTlgE"><span lang="ar">«هيقطع عيشي»</span><span lang="en">Fear for your livelihood</span></a><a class="chip" data-from="2026-11-26T18:00:00Z" href="https://www.youtube.com/shorts/NG5LE73HJe8"><span lang="ar">«اللي أذاك فادك»</span><span lang="en">What hurt you, helped you</span></a><a class="chip" data-from="2026-12-08T18:00:00Z" href="https://www.youtube.com/shorts/Nqpn-66rFJM"><span lang="ar">«علم التجهيل»</span><span lang="en">Manufactured ignorance</span></a></div></div></details>
-        <details><summary><span class="no"><span lang="ar">٠٢</span><span lang="en">02</span></span><span class="tt"><span lang="ar">الانضباط والعادات</span><span lang="en">Discipline & habits</span></span><span class="pm" aria-hidden="true"></span></summary>
-          <div class="body"><p><span lang="ar">الاستمرار، ومقاومة التسويف، وبناء النفس والجسد؛ فالمؤمن القوي خيرٌ وأحبّ إلى الله.</span><span lang="en">Consistency, beating procrastination, and building body and soul — the strong believer is better and more beloved to Allah.</span></p><div class="chips"><a class="chip" data-from="2026-12-10T18:00:00Z" href="https://www.youtube.com/shorts/bx8GgbVgjN0"><span lang="ar">«ساعتين على الموبايل»</span><span lang="en">Two hours on the phone</span></a><a class="chip" data-from="2026-11-11T18:00:00Z" href="https://www.youtube.com/shorts/YMpZa1XhuXw"><span lang="ar">«المؤمن القوي»</span><span lang="en">The strong believer</span></a><a class="chip" data-from="2026-11-12T18:00:00Z" href="https://www.youtube.com/shorts/IzCHHedoHec"><span lang="ar">«بكرة هبدأ»</span><span lang="en">I’ll start tomorrow</span></a><a class="chip" data-from="2026-11-16T18:00:00Z" href="https://www.youtube.com/shorts/L5DLWcab3WE"><span lang="ar">«هكمّل»</span><span lang="en">I’ll keep going</span></a><a class="chip" data-from="2026-11-08T18:00:00Z" href="https://www.youtube.com/shorts/fKTfWa_mME8"><span lang="ar">«لو ما بتصليش»</span><span lang="en">If you don’t pray</span></a><a class="chip" data-from="2026-12-15T18:00:00Z" href="https://www.youtube.com/shorts/G3D5sWcWN6c"><span lang="ar">«أنا عصبي»</span><span lang="en">I’m hot-tempered</span></a><a class="chip" data-from="2026-12-17T18:00:00Z" href="https://www.youtube.com/shorts/P8v4PwqDWio"><span lang="ar">«حق جسمك عليك»</span><span lang="en">Your body has a right over you</span></a><a class="chip" data-from="2026-12-20T18:00:00Z" href="https://www.youtube.com/shorts/xHRxIaJbQEQ"><span lang="ar">«فكرتك عن نفسك»</span><span lang="en">How you see yourself</span></a></div></div></details>
-        <details><summary><span class="no"><span lang="ar">٠٣</span><span lang="en">03</span></span><span class="tt"><span lang="ar">الأسرة والعلاقات</span><span lang="en">Family & relationships</span></span><span class="pm" aria-hidden="true"></span></summary>
-          <div class="body"><p><span lang="ar">برّ الوالدين، وتربية الأبناء، والكلمة الطيبة، والثقة بالناس.</span><span lang="en">Honouring parents, raising children, the good word, and trusting people.</span></p><div class="chips"><a class="chip" data-from="2026-12-02T18:00:00Z" href="https://www.youtube.com/shorts/ciwQBsW4pmc"><span lang="ar">«قلتها إمتى؟»</span><span lang="en">When did you last say it?</span></a><a class="chip" data-from="2026-11-30T18:00:00Z" href="https://www.youtube.com/shorts/R59fZdrc3ho"><span lang="ar">«شنطة الرحلة»</span><span lang="en">The travel bag</span></a><a class="chip" data-from="2026-11-24T18:00:00Z" href="https://www.youtube.com/shorts/OTZcRQHj4Iw"><span lang="ar">«قالها هزار»</span><span lang="en">Just a joke</span></a><a class="chip" data-from="2026-12-06T18:00:00Z" href="https://www.youtube.com/shorts/KIOovj0gm7I"><span lang="ar">«مش كل كلام يترد عليه»</span><span lang="en">Not every word deserves a reply</span></a><a class="chip" data-from="2026-12-07T18:00:00Z" href="https://www.youtube.com/shorts/HL_rrYzPeHM"><span lang="ar">«مبقتش بثق في حد»</span><span lang="en">I don’t trust anyone anymore</span></a><a class="chip" data-from="2026-12-09T18:00:00Z" href="https://www.youtube.com/shorts/Uwq2Q2KpxgI"><span lang="ar">«انتي حرة»</span><span lang="en">You are free</span></a><a class="chip" data-from="2026-12-14T18:00:00Z" href="https://www.youtube.com/shorts/ur9ZNZX0mP0"><span lang="ar">«الصاحب الجدع»</span><span lang="en">The loyal friend</span></a></div></div></details>
-        <details><summary><span class="no"><span lang="ar">٠٤</span><span lang="en">04</span></span><span class="tt"><span lang="ar">القناعة وسلامة القلب</span><span lang="en">Contentment & a clean heart</span></span><span class="pm" aria-hidden="true"></span></summary>
-          <div class="body"><p><span lang="ar">التحرّر من المقارنة والحسد، والعطاء بيقين.</span><span lang="en">Freedom from comparison and envy, and giving with certainty.</span></p><div class="chips"><a class="chip" data-from="2026-11-10T18:00:00Z" href="https://www.youtube.com/shorts/NbQg6i6ot6s"><span lang="ar">«الحسد»</span><span lang="en">Envy</span></a><a class="chip" data-from="2026-11-29T18:00:00Z" href="https://www.youtube.com/shorts/KkJi6YlXPhc"><span lang="ar">«عينك»</span><span lang="en">Your eye</span></a><a class="chip" data-from="2026-11-19T18:00:00Z" href="https://www.youtube.com/shorts/7PAq_Vr6Osc"><span lang="ar">«الزهد»</span><span lang="en">Detachment</span></a><a class="chip" data-from="2026-11-20T18:00:00Z" href="https://www.youtube.com/shorts/luHgm4wiDhI"><span lang="ar">«اللي في إيدك»</span><span lang="en">What’s in your hand</span></a><a class="chip" data-from="2026-12-04T18:00:00Z" href="https://www.youtube.com/shorts/Twf05j4WJAA"><span lang="ar">«ارميه البحر»</span><span lang="en">Throw it in the sea</span></a><a class="chip" data-from="2026-12-11T18:00:00Z" href="https://www.youtube.com/shorts/SzwDkjT3Fws"><span lang="ar">«سر راحتي بعد ٣٠ حلقة»</span><span lang="en">My secret to relief after 30 episodes</span></a><a class="chip" data-from="2026-12-13T18:00:00Z" href="https://www.youtube.com/shorts/BLcUFiZ6SNc"><span lang="ar">«مرتبي مبيكفيش»</span><span lang="en">My salary isn’t enough</span></a><a class="chip" data-from="2026-12-16T18:00:00Z" href="https://www.youtube.com/shorts/BEMHUvuc9P0"><span lang="ar">«ستر ربنا»</span><span lang="en">Allah’s covering</span></a><a class="chip" data-from="2026-12-18T18:00:00Z" href="https://www.youtube.com/shorts/PemS3oAJq54"><span lang="ar">«ركّز في حالك»</span><span lang="en">Mind your own business</span></a></div></div></details>
+      <p class="sub"><span lang="ar">موضوعاتٌ من صميم الحياة اليومية، نتناولها بنور القرآن والسنّة. اضغط على أي حلقة لتشاهدها.</span><span lang="en">Everyday life, seen in the light of the Quran and the Sunnah. Tap any episode to watch it.</span></p>
+      <div class="topics">
+        <div class="g topic"><div class="th"><span class="no">01</span><div><h3><span lang="ar">الإيمان والثقة بالله</span><span lang="en">Faith & trust in Allah</span></h3><p><span lang="ar">حسن الظن، والتوكّل، والرضا بالقضاء والقدر.</span><span lang="en">Good opinion of Allah, reliance on Him, and contentment with His decree.</span></p></div></div>
+          <div class="row"><a class="chip ec" data-from="2026-12-08T18:00:00Z" href="https://www.youtube.com/shorts/Nqpn-66rFJM"><span class="im"><img src="ep/ep31.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">علم التجهيل</span><span lang="en">Manufactured ignorance</span></span></a><a class="chip ec" data-from="2026-11-26T18:00:00Z" href="https://www.youtube.com/shorts/NG5LE73HJe8"><span class="im"><img src="ep/ep19.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">اللي أذاك فادك</span><span lang="en">What hurt you, helped you</span></span></a><a class="chip ec" data-from="2026-11-25T18:00:00Z" href="https://www.youtube.com/shorts/kueF5QbTlgE"><span class="im"><img src="ep/ep18.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">هيقطع عيشي</span><span lang="en">Fear for your livelihood</span></span></a><a class="chip ec" data-from="2026-11-22T18:00:00Z" href="https://www.youtube.com/shorts/wPoNkN6GmjQ"><span class="im"><img src="ep/ep15.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">إنت غلبان قوي</span><span lang="en">You are in need of Allah</span></span></a><a class="chip ec" data-from="2026-11-17T18:00:00Z" href="https://www.youtube.com/shorts/5hbil0MABcs"><span class="im"><img src="ep/ep10.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">حسن الظن بالله</span><span lang="en">Thinking well of Allah</span></span></a><a class="chip ec" data-from="2026-11-15T18:00:00Z" href="https://www.youtube.com/shorts/HUxpCwfje-E"><span class="im"><img src="ep/ep08.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">اعقلها وتوكّل</span><span lang="en">Tie your camel</span></span></a></div></div>
+        <div class="g topic"><div class="th"><span class="no">02</span><div><h3><span lang="ar">الانضباط والعادات</span><span lang="en">Discipline & habits</span></h3><p><span lang="ar">الاستمرار، ومقاومة التسويف، وبناء النفس والجسد؛ فالمؤمن القوي خيرٌ وأحبّ إلى الله.</span><span lang="en">Consistency, beating procrastination, and building body and soul — the strong believer is better and more beloved to Allah.</span></p></div></div>
+          <div class="row"><a class="chip ec" data-from="2026-12-20T18:00:00Z" href="https://www.youtube.com/shorts/xHRxIaJbQEQ"><span class="im"><img src="ep/ep43.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">فكرتك عن نفسك</span><span lang="en">How you see yourself</span></span></a><a class="chip ec" data-from="2026-12-17T18:00:00Z" href="https://www.youtube.com/shorts/P8v4PwqDWio"><span class="im"><img src="ep/ep40.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">حق جسمك عليك</span><span lang="en">Your body has a right over you</span></span></a><a class="chip ec" data-from="2026-12-15T18:00:00Z" href="https://www.youtube.com/shorts/G3D5sWcWN6c"><span class="im"><img src="ep/ep38.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">أنا عصبي</span><span lang="en">I’m hot-tempered</span></span></a><a class="chip ec" data-from="2026-12-10T18:00:00Z" href="https://www.youtube.com/shorts/bx8GgbVgjN0"><span class="im"><img src="ep/ep33.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">ساعتين على الموبايل</span><span lang="en">Two hours on the phone</span></span></a><a class="chip ec" data-from="2026-11-16T18:00:00Z" href="https://www.youtube.com/shorts/L5DLWcab3WE"><span class="im"><img src="ep/ep09.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">هكمّل</span><span lang="en">I’ll keep going</span></span></a><a class="chip ec" data-from="2026-11-12T18:00:00Z" href="https://www.youtube.com/shorts/IzCHHedoHec"><span class="im"><img src="ep/ep05.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">بكرة هبدأ</span><span lang="en">I’ll start tomorrow</span></span></a><a class="chip ec" data-from="2026-11-11T18:00:00Z" href="https://www.youtube.com/shorts/YMpZa1XhuXw"><span class="im"><img src="ep/ep04.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">المؤمن القوي</span><span lang="en">The strong believer</span></span></a><a class="chip ec" data-from="2026-11-08T18:00:00Z" href="https://www.youtube.com/shorts/fKTfWa_mME8"><span class="im"><img src="ep/ep01.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">لو ما بتصليش</span><span lang="en">If you don’t pray</span></span></a></div></div>
+        <div class="g topic"><div class="th"><span class="no">03</span><div><h3><span lang="ar">الأسرة والعلاقات</span><span lang="en">Family & relationships</span></h3><p><span lang="ar">برّ الوالدين، وتربية الأبناء، والكلمة الطيبة، والثقة بالناس.</span><span lang="en">Honouring parents, raising children, the good word, and trusting people.</span></p></div></div>
+          <div class="row"><a class="chip ec" data-from="2026-12-14T18:00:00Z" href="https://www.youtube.com/shorts/ur9ZNZX0mP0"><span class="im"><img src="ep/ep37.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">الصاحب الجدع</span><span lang="en">The loyal friend</span></span></a><a class="chip ec" data-from="2026-12-09T18:00:00Z" href="https://www.youtube.com/shorts/Uwq2Q2KpxgI"><span class="im"><img src="ep/ep32.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">انتي حرة</span><span lang="en">You are free</span></span></a><a class="chip ec" data-from="2026-12-07T18:00:00Z" href="https://www.youtube.com/shorts/HL_rrYzPeHM"><span class="im"><img src="ep/ep30.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">مبقتش بثق في حد</span><span lang="en">I don’t trust anyone anymore</span></span></a><a class="chip ec" data-from="2026-12-06T18:00:00Z" href="https://www.youtube.com/shorts/KIOovj0gm7I"><span class="im"><img src="ep/ep29.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">مش كل كلام يترد عليه</span><span lang="en">Not every word deserves a reply</span></span></a><a class="chip ec" data-from="2026-12-02T18:00:00Z" href="https://www.youtube.com/shorts/ciwQBsW4pmc"><span class="im"><img src="ep/ep25.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">قلتها إمتى؟</span><span lang="en">When did you last say it?</span></span></a><a class="chip ec" data-from="2026-11-30T18:00:00Z" href="https://www.youtube.com/shorts/R59fZdrc3ho"><span class="im"><img src="ep/ep23.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">شنطة الرحلة</span><span lang="en">The travel bag</span></span></a><a class="chip ec" data-from="2026-11-24T18:00:00Z" href="https://www.youtube.com/shorts/OTZcRQHj4Iw"><span class="im"><img src="ep/ep17.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">قالها هزار</span><span lang="en">Just a joke</span></span></a></div></div>
+        <div class="g topic"><div class="th"><span class="no">04</span><div><h3><span lang="ar">القناعة وسلامة القلب</span><span lang="en">Contentment & a clean heart</span></h3><p><span lang="ar">التحرّر من المقارنة والحسد، والعطاء بيقين.</span><span lang="en">Freedom from comparison and envy, and giving with certainty.</span></p></div></div>
+          <div class="row"><a class="chip ec" data-from="2026-12-18T18:00:00Z" href="https://www.youtube.com/shorts/PemS3oAJq54"><span class="im"><img src="ep/ep41.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">ركّز في حالك</span><span lang="en">Mind your own business</span></span></a><a class="chip ec" data-from="2026-12-16T18:00:00Z" href="https://www.youtube.com/shorts/BEMHUvuc9P0"><span class="im"><img src="ep/ep39.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">ستر ربنا</span><span lang="en">Allah’s covering</span></span></a><a class="chip ec" data-from="2026-12-13T18:00:00Z" href="https://www.youtube.com/shorts/BLcUFiZ6SNc"><span class="im"><img src="ep/ep36.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">مرتبي مبيكفيش</span><span lang="en">My salary isn’t enough</span></span></a><a class="chip ec" data-from="2026-12-11T18:00:00Z" href="https://www.youtube.com/shorts/SzwDkjT3Fws"><span class="im"><img src="ep/ep34.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">سر راحتي بعد ٣٠ حلقة</span><span lang="en">My secret to relief after 30 episodes</span></span></a><a class="chip ec" data-from="2026-12-04T18:00:00Z" href="https://www.youtube.com/shorts/Twf05j4WJAA"><span class="im"><img src="ep/ep27.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">ارميه البحر</span><span lang="en">Throw it in the sea</span></span></a><a class="chip ec" data-from="2026-11-29T18:00:00Z" href="https://www.youtube.com/shorts/KkJi6YlXPhc"><span class="im"><img src="ep/ep22.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">عينك</span><span lang="en">Your eye</span></span></a><a class="chip ec" data-from="2026-11-20T18:00:00Z" href="https://www.youtube.com/shorts/luHgm4wiDhI"><span class="im"><img src="ep/ep13.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">اللي في إيدك</span><span lang="en">What’s in your hand</span></span></a><a class="chip ec" data-from="2026-11-19T18:00:00Z" href="https://www.youtube.com/shorts/7PAq_Vr6Osc"><span class="im"><img src="ep/ep12.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">الزهد</span><span lang="en">Detachment</span></span></a><a class="chip ec" data-from="2026-11-10T18:00:00Z" href="https://www.youtube.com/shorts/NbQg6i6ot6s"><span class="im"><img src="ep/ep03.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">الحسد</span><span lang="en">Envy</span></span></a></div></div>
       </div>
     </div>
   </section>
 
   <section id="change">
     <div class="wrap">
-      <p class="kicker"><span lang="ar">التحوّل</span><span lang="en">The shift</span></p>
+      <span class="eyeb"><span lang="ar">التحوّل</span><span lang="en">The shift</span></span>
       <h2><span lang="ar">من… إلى…</span><span lang="en">From… to…</span></h2>
       <p class="sub"><span lang="ar">كل حلقة خطوةٌ صغيرة تنقلك من عادةٍ تُتعبك إلى أخرى تُريحك.</span><span lang="en">Each episode is a small step from a habit that drains you to one that settles you.</span></p>
       <div class="ft">
-        <div><span class="no">01</span><span class="from"><span lang="ar">من التسويف</span><span lang="en">From procrastination</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الاستمرار</span><span lang="en">to consistency</span></span></div>
-        <div><span class="no">02</span><span class="from"><span lang="ar">من المقارنة</span><span lang="en">From comparison</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الرضا</span><span lang="en">to contentment</span></span></div>
-        <div><span class="no">03</span><span class="from"><span lang="ar">من القلق</span><span lang="en">From worry</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى التوكّل</span><span lang="en">to trust in Allah</span></span></div>
-        <div><span class="no">04</span><span class="from"><span lang="ar">من الكلام</span><span lang="en">From talking</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الفعل</span><span lang="en">to doing</span></span></div>
+        <div class="g"><span class="no">01</span><span class="from"><span lang="ar">من التسويف</span><span lang="en">From procrastination</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الاستمرار</span><span lang="en">to consistency</span></span></div>
+        <div class="g"><span class="no">02</span><span class="from"><span lang="ar">من المقارنة</span><span lang="en">From comparison</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الرضا</span><span lang="en">to contentment</span></span></div>
+        <div class="g"><span class="no">03</span><span class="from"><span lang="ar">من القلق</span><span lang="en">From worry</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى التوكّل</span><span lang="en">to trust in Allah</span></span></div>
+        <div class="g"><span class="no">04</span><span class="from"><span lang="ar">من الكلام</span><span lang="en">From talking</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الفعل</span><span lang="en">to doing</span></span></div>
       </div>
     </div>
   </section>
 
-  <section id="episodes" class="alt">
+  <section id="episodes">
     <div class="wrap">
+      <span class="eyeb"><span lang="ar">ابدأ من هنا</span><span lang="en">Start here</span></span>
       <h2><span lang="ar">الحلقات الأكثر مشاهدة</span><span lang="en">Most-watched episodes</span></h2>
-      <p class="sub"><span lang="ar">ابدأ من هنا: الحلقات التي لاقت أكبر تفاعل.</span><span lang="en">Start here: the episodes viewers engaged with most.</span></p>
+      <p class="sub"><span lang="ar">الحلقات التي لاقت أكبر تفاعل.</span><span lang="en">The episodes viewers engaged with most.</span></p>
       <div class="eps" id="eps">
-        <a class="ep" href="https://www.youtube.com/shorts/_wm0q9SQb64"><img src="ep/ep20.jpg" alt="" loading="lazy"><div><h3><span lang="ar">زوجٌ مثل شات جي بي تي؟</span><span lang="en">A husband like ChatGPT?</span></h3><p><span lang="ar">تطبيقٌ صُمِّم ليرضيكِ… لا ليكمّلكِ.</span><span lang="en">An app built to please you, not to complete you.</span></p></div></a>
-        <a class="ep" href="https://www.youtube.com/shorts/5hbil0MABcs"><img src="ep/ep10.jpg" alt="" loading="lazy"><div><h3><span lang="ar">حسن الظن بالله</span><span lang="en">Thinking well of Allah</span></h3><p><span lang="ar">هل الرزق بالشطارة وحدها؟</span><span lang="en">Is provision only about being clever?</span></p></div></a>
-        <a class="ep" href="https://www.youtube.com/shorts/NbQg6i6ot6s"><img src="ep/ep03.jpg" alt="" loading="lazy"><div><h3><span lang="ar">الحسد</span><span lang="en">Envy</span></h3><p><span lang="ar">لا تعِش خائفًا من أعين الناس.</span><span lang="en">Don’t live in fear of people’s eyes.</span></p></div></a>
-        <a class="ep" href="https://www.youtube.com/shorts/wPoNkN6GmjQ"><img src="ep/ep15.jpg" alt="" loading="lazy"><div><h3><span lang="ar">أنت فقيرٌ إلى الله</span><span lang="en">You are in need of Allah</span></h3><p><span lang="ar">نجاحك توفيقٌ من الله، لا شطارتك وحدها.</span><span lang="en">Your success is Allah’s help, not your cleverness alone.</span></p></div></a>
-        <a class="ep" href="https://www.youtube.com/shorts/YMpZa1XhuXw"><img src="ep/ep04.jpg" alt="" loading="lazy"><div><h3><span lang="ar">المؤمن القوي</span><span lang="en">The strong believer</span></h3><p><span lang="ar">صلاةٌ وصيام… وجسدٌ يُعينك عليهما.</span><span lang="en">Prayer and fasting — and a body that helps you keep them.</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/_wm0q9SQb64"><span class="im"><img src="ep/ep20.jpg" alt="" loading="lazy"><span class="rk">#1</span></span><div class="tx"><h3><span lang="ar">زوجٌ مثل شات جي بي تي؟</span><span lang="en">A husband like ChatGPT?</span></h3><p><span lang="ar">تطبيقٌ صُمِّم ليرضيكِ… لا ليكمّلكِ.</span><span lang="en">An app built to please you, not to complete you.</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/5hbil0MABcs"><span class="im"><img src="ep/ep10.jpg" alt="" loading="lazy"><span class="rk">#2</span></span><div class="tx"><h3><span lang="ar">حسن الظن بالله</span><span lang="en">Thinking well of Allah</span></h3><p><span lang="ar">هل الرزق بالشطارة وحدها؟</span><span lang="en">Is provision only about being clever?</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/NbQg6i6ot6s"><span class="im"><img src="ep/ep03.jpg" alt="" loading="lazy"><span class="rk">#3</span></span><div class="tx"><h3><span lang="ar">الحسد</span><span lang="en">Envy</span></h3><p><span lang="ar">لا تعِش خائفًا من أعين الناس.</span><span lang="en">Don’t live in fear of people’s eyes.</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/wPoNkN6GmjQ"><span class="im"><img src="ep/ep15.jpg" alt="" loading="lazy"><span class="rk">#4</span></span><div class="tx"><h3><span lang="ar">أنت فقيرٌ إلى الله</span><span lang="en">You are in need of Allah</span></h3><p><span lang="ar">نجاحك توفيقٌ من الله، لا شطارتك وحدها.</span><span lang="en">Your success is Allah’s help, not your cleverness alone.</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/YMpZa1XhuXw"><span class="im"><img src="ep/ep04.jpg" alt="" loading="lazy"><span class="rk">#5</span></span><div class="tx"><h3><span lang="ar">المؤمن القوي</span><span lang="en">The strong believer</span></h3><p><span lang="ar">صلاةٌ وصيام… وجسدٌ يُعينك عليهما.</span><span lang="en">Prayer and fasting — and a body that helps you keep them.</span></p></div></a>
       </div>
       <div class="car-nav"><div class="track"><i id="carBar"></i></div><button type="button" id="carPrev" aria-label="Previous">‹</button><button type="button" id="carNext" aria-label="Next">›</button></div>
     </div>
   </section>
 
-  <section id="journey" class="alt">
+  <section id="journey">
     <div class="wrap">
-      <p class="kicker"><span lang="ar">الرحلة</span><span lang="en">The journey</span></p>
+      <span class="eyeb"><span lang="ar">الرحلة</span><span lang="en">The journey</span></span>
       <h2><span lang="ar">خطوةٌ خطوة</span><span lang="en">Step by step</span></h2>
-      <div class="tl">
+      <div class="g tl">
         <div><time>2026-11-08</time><h3><span lang="ar">الحلقة الأولى</span><span lang="en">Episode one</span></h3><p><span lang="ar">«لو ما بتصلّيش… ما تسمعنيش»: بداية «عيشها صح» على أربع منصات.</span><span lang="en">“If you don’t pray… don’t listen to me”: Eishha Sah begins on four platforms.</span></p></div>
         <div><time>2026-11-17</time><h3><span lang="ar">«حسن الظن بالله»</span><span lang="en">“Thinking well of Allah”</span></h3><p><span lang="ar">أكثر حلقاتنا مشاهدةً حتى الآن.</span><span lang="en">Our most-watched episode so far.</span></p></div>
         <div><time>2026-11-22</time><h3><span lang="ar">إطلاق الموقع</span><span lang="en">Website launch</span></h3><p><span lang="ar">بيتٌ واحد يجمع الحلقات والمحاور وطرق التواصل.</span><span lang="en">One home for the episodes, the themes and how to reach us.</span></p></div>
@@ -329,31 +349,33 @@
 
   <section id="watch">
     <div class="wrap">
+      <span class="eyeb"><span lang="ar">المنصات</span><span lang="en">Platforms</span></span>
       <h2><span lang="ar">تابعنا</span><span lang="en">Watch & follow</span></h2>
       <p class="sub"><span lang="ar">الحلقات نفسها على كل المنصات؛ اختر الأقرب إليك.</span><span lang="en">The same episodes everywhere — pick the one you use most.</span></p>
       <div class="grid platforms">
-        <a class="card" href="https://www.youtube.com/@Eishhasah0"><span class="pl" style="background:#FF0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10 8.5v7l6-3.5z"/></svg></span> <span lang="ar">يوتيوب</span><span lang="en">YouTube</span> <span class="h">@Eishhasah0</span></a>
-        <a class="card" href="https://www.instagram.com/eishhasah"><span class="pl" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg></span> <span lang="ar">إنستغرام</span><span lang="en">Instagram</span> <span class="h">@eishhasah</span></a>
-        <a class="card" href="https://www.tiktok.com/@eishhasah"><span class="pl" style="background:#000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.5 4h2.3a4 4 0 0 0 3.2 3.2v2.4a6.3 6.3 0 0 1-3.3-1V14a5 5 0 1 1-5-5v2.5a2.5 2.5 0 1 0 2.8 2.5z"/></svg></span> <span lang="ar">تيك توك</span><span lang="en">TikTok</span> <span class="h">@eishhasah</span></a>
-        <a class="card" href="https://www.facebook.com/eishhasah"><span class="pl" style="background:#1877F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 20v-6.3h2.1l.3-2.5h-2.4V9.7c0-.7.2-1.2 1.2-1.2h1.3V6.3a17 17 0 0 0-1.9-.1c-1.9 0-3.1 1.1-3.1 3.2v1.8H9v2.5h2v6.3z"/></svg></span> <span lang="ar">فيسبوك</span><span lang="en">Facebook</span> <span class="h">@eishhasah</span></a>
+        <a class="g" href="https://www.youtube.com/@Eishhasah0"><span class="pl2" style="background:#FF0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10 8.5v7l6-3.5z"/></svg></span> <span lang="ar">يوتيوب</span><span lang="en">YouTube</span> <span class="h">@Eishhasah0</span></a>
+        <a class="g" href="https://www.instagram.com/eishhasah"><span class="pl2" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg></span> <span lang="ar">إنستغرام</span><span lang="en">Instagram</span> <span class="h">@eishhasah</span></a>
+        <a class="g" href="https://www.tiktok.com/@eishhasah"><span class="pl2" style="background:#000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.5 4h2.3a4 4 0 0 0 3.2 3.2v2.4a6.3 6.3 0 0 1-3.3-1V14a5 5 0 1 1-5-5v2.5a2.5 2.5 0 1 0 2.8 2.5z"/></svg></span> <span lang="ar">تيك توك</span><span lang="en">TikTok</span> <span class="h">@eishhasah</span></a>
+        <a class="g" href="https://www.facebook.com/eishhasah"><span class="pl2" style="background:#1877F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 20v-6.3h2.1l.3-2.5h-2.4V9.7c0-.7.2-1.2 1.2-1.2h1.3V6.3a17 17 0 0 0-1.9-.1c-1.9 0-3.1 1.1-3.1 3.2v1.8H9v2.5h2v6.3z"/></svg></span> <span lang="ar">فيسبوك</span><span lang="en">Facebook</span> <span class="h">@eishhasah</span></a>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
+      <span class="eyeb"><span lang="ar">تواصل</span><span lang="en">Contact</span></span>
       <h2><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></h2>
       <p class="sub"><span lang="ar">للاستفسارات والتعاون والمحاضرات وجلسات التدريب.</span><span lang="en">For questions, collaborations, talks and coaching sessions.</span></p>
       <div class="contact-grid">
-        <div class="cc">
+        <div class="cc g">
           <div class="cc-head"><span class="tile wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3c-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 2.1.8 2.5.7 3 .6.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3z"/></svg></span><div><h3><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></h3><p class="val">+971 566 422 500</p></div></div>
           <a class="btn b-wa" href="https://wa.me/971566422500?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%C2%AB%D8%B9%D9%8A%D8%B4%D9%87%D8%A7%20%D8%B5%D8%AD%C2%BB"><span lang="ar">راسلني على واتساب</span><span lang="en">Message on WhatsApp</span></a>
         </div>
-        <div class="cc">
+        <div class="cc g">
           <div class="cc-head"><span class="tile ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><h3><span lang="ar">اتصال هاتفي</span><span lang="en">Phone call</span></h3><p class="val">+971 566 422 500</p></div></div>
           <a class="btn b-ph" href="tel:+971566422500"><span lang="ar">اتصل الآن</span><span lang="en">Call now</span></a>
         </div>
-        <div class="cc">
+        <div class="cc g">
           <div class="cc-head"><span class="tile ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg></span><div><h3><span lang="ar">إنستغرام</span><span lang="en">Instagram</span></h3><p class="val">@eishhasah</p></div></div>
           <a class="btn b-ig" href="https://www.instagram.com/eishhasah"><span lang="ar">أرسل رسالة</span><span lang="en">Send a message</span></a>
         </div>
@@ -363,13 +385,13 @@
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap"><div class="g">
     <span><span lang="ar">© ٢٠٢٦ عيشها صح — محمد أبو العُلا</span><span lang="en">© 2026 Eishha Sah — Mohamed Abu Al-Ola</span></span>
     <a href="privacy.html"><span lang="ar">سياسة الخصوصية</span><span lang="en">Privacy Policy</span></a>
-  </div>
+  </div></div>
 </footer>
 
-<a class="pill" href="#contact"><i></i><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></a>
+<a class="pill g" href="#contact"><i></i><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></a>
 <a class="fab" href="https://wa.me/971566422500" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.8L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.2 16 5.2s10.6 4.6 10.6 10.4S21.8 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg></a>
 
 <script type="application/ld+json">
