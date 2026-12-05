@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://gc.zgo.at 'sha256-xm9+nFcGMXLhKEIGAadLbNjuMCEqM/pmWj1xJkveulk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://eishhasah.goatcounter.com; connect-src 'self' https://eishhasah.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://gc.zgo.at 'sha256-BG/z2ONnh+h1dgr0qEMESrw26heTjVkO8coxfAq6Cxc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://eishhasah.goatcounter.com; connect-src 'self' https://eishhasah.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عيشها صح | محمد أبو العُلا</title>
@@ -39,6 +39,7 @@
   .aura i:nth-child(2){width:520px;height:520px;top:40%;right:-180px;background:#2a3fc0;opacity:.45;animation:drift 32s ease-in-out infinite alternate-reverse}
   .aura i:nth-child(3){width:420px;height:420px;bottom:-160px;left:30%;background:#4FC3F7;opacity:.28;animation:drift 38s ease-in-out infinite alternate}
   .aura::after{content:"";position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .aura i{animation:none!important}
   @keyframes drift{to{transform:translate(80px,60px) scale(1.12)}}
 
   /* glass building block: gradient hairline edge + frosted fill + top highlight */
@@ -127,11 +128,11 @@
   .th h3{font-family:var(--head);font-size:clamp(1.35rem,2.8vw,1.75rem);margin:0;line-height:1.35}
   html[lang=en] .th h3{font-family:'Inter',sans-serif;font-weight:800}
   .th p{margin:2px 0 0;color:var(--muted)}
-  .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(79,195,247,.55) rgba(255,255,255,.06)}
+  .row{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:rgba(79,195,247,.55) rgba(255,255,255,.06)}
   .row::-webkit-scrollbar{height:6px}.row::-webkit-scrollbar-thumb{background:rgba(79,195,247,.55);border-radius:6px}.row::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:6px}
-  .ec{flex:0 0 152px;scroll-snap-align:start;display:block;text-decoration:none;border-radius:18px;padding:6px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .25s,box-shadow .25s,background .25s}
+  .ec{flex:0 0 auto;width:152px;scroll-snap-align:start;display:block;text-decoration:none;border-radius:18px;padding:6px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .25s,box-shadow .25s,background .25s}
   .ec[href]:hover{transform:translateY(-4px);background:rgba(79,195,247,.08);box-shadow:inset 0 0 0 1px rgba(79,195,247,.55),0 18px 40px -18px rgba(79,195,247,.6)}
-  .ec .im{position:relative;border-radius:13px;overflow:hidden;aspect-ratio:9/16;background:#0e1a30}
+  .ec .im{display:block;position:relative;border-radius:13px;overflow:hidden;aspect-ratio:9/16;background:#0e1a30}
   .ec img{display:block;width:100%;height:100%;object-fit:cover}
   .ec .pl{position:absolute;bottom:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(10,19,36,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
   .ec .pl svg{width:12px;height:12px;fill:#fff}
@@ -147,7 +148,7 @@
     .th{padding:0 20px}
     .row{scrollbar-width:none;padding:2px 20px 4px;scroll-padding:0 20px}
     .row::-webkit-scrollbar{display:none}
-    .ec{flex-basis:40%}
+    .ec{width:40vw;max-width:180px}
   }
 
   /* from -> to */
@@ -162,11 +163,11 @@
   @media (max-width:640px){.ft{grid-template-columns:1fr}}
 
   /* most-watched carousel */
-  .eps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px}
+  .eps{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 8px}
   .eps::-webkit-scrollbar{display:none}
   .ep{flex:0 0 calc((100% - 64px)/4.4);scroll-snap-align:start;display:block;text-decoration:none;border-radius:24px;padding:8px;transition:transform .25s}
   .ep:hover{transform:translateY(-4px)}
-  .ep .im{position:relative;border-radius:18px;overflow:hidden}
+  .ep .im{display:block;position:relative;border-radius:18px;overflow:hidden}
   .ep img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
   .ep .rk{position:absolute;top:10px;inset-inline-start:10px;font-family:'Inter',sans-serif;font-weight:800;font-size:.8rem;padding:4px 11px;border-radius:999px;background:rgba(10,19,36,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
   .ep .tx{padding:12px 10px 8px}
@@ -264,6 +265,22 @@
     </div>
   </div>
 
+  <section id="episodes">
+    <div class="wrap">
+      <span class="eyeb"><span lang="ar">ابدأ من هنا</span><span lang="en">Start here</span></span>
+      <h2><span lang="ar">الحلقات الأكثر مشاهدة</span><span lang="en">Most-watched episodes</span></h2>
+      <p class="sub"><span lang="ar">الحلقات التي لاقت أكبر تفاعل.</span><span lang="en">The episodes viewers engaged with most.</span></p>
+      <div class="eps" id="eps">
+        <a class="ep g" href="https://www.youtube.com/shorts/_wm0q9SQb64"><span class="im"><img src="ep/ep20.jpg" alt="" loading="lazy"><span class="rk">#1</span></span><div class="tx"><h3><span lang="ar">زوجٌ مثل شات جي بي تي؟</span><span lang="en">A husband like ChatGPT?</span></h3><p><span lang="ar">تطبيقٌ صُمِّم ليرضيكِ… لا ليكمّلكِ.</span><span lang="en">An app built to please you, not to complete you.</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/5hbil0MABcs"><span class="im"><img src="ep/ep10.jpg" alt="" loading="lazy"><span class="rk">#2</span></span><div class="tx"><h3><span lang="ar">حسن الظن بالله</span><span lang="en">Thinking well of Allah</span></h3><p><span lang="ar">هل الرزق بالشطارة وحدها؟</span><span lang="en">Is provision only about being clever?</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/NbQg6i6ot6s"><span class="im"><img src="ep/ep03.jpg" alt="" loading="lazy"><span class="rk">#3</span></span><div class="tx"><h3><span lang="ar">الحسد</span><span lang="en">Envy</span></h3><p><span lang="ar">لا تعِش خائفًا من أعين الناس.</span><span lang="en">Don’t live in fear of people’s eyes.</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/wPoNkN6GmjQ"><span class="im"><img src="ep/ep15.jpg" alt="" loading="lazy"><span class="rk">#4</span></span><div class="tx"><h3><span lang="ar">أنت فقيرٌ إلى الله</span><span lang="en">You are in need of Allah</span></h3><p><span lang="ar">نجاحك توفيقٌ من الله، لا شطارتك وحدها.</span><span lang="en">Your success is Allah’s help, not your cleverness alone.</span></p></div></a>
+        <a class="ep g" href="https://www.youtube.com/shorts/YMpZa1XhuXw"><span class="im"><img src="ep/ep04.jpg" alt="" loading="lazy"><span class="rk">#5</span></span><div class="tx"><h3><span lang="ar">المؤمن القوي</span><span lang="en">The strong believer</span></h3><p><span lang="ar">صلاةٌ وصيام… وجسدٌ يُعينك عليهما.</span><span lang="en">Prayer and fasting — and a body that helps you keep them.</span></p></div></a>
+      </div>
+      <div class="car-nav"><div class="track"><i id="carBar"></i></div><button type="button" id="carPrev" aria-label="Previous">‹</button><button type="button" id="carNext" aria-label="Next">›</button></div>
+    </div>
+  </section>
+
   <section id="numbers" style="padding-top:10px">
     <div class="wrap">
       <div class="g stats">
@@ -315,22 +332,6 @@
         <div class="g"><span class="no">03</span><span class="from"><span lang="ar">من القلق</span><span lang="en">From worry</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى التوكّل</span><span lang="en">to trust in Allah</span></span></div>
         <div class="g"><span class="no">04</span><span class="from"><span lang="ar">من الكلام</span><span lang="en">From talking</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الفعل</span><span lang="en">to doing</span></span></div>
       </div>
-    </div>
-  </section>
-
-  <section id="episodes">
-    <div class="wrap">
-      <span class="eyeb"><span lang="ar">ابدأ من هنا</span><span lang="en">Start here</span></span>
-      <h2><span lang="ar">الحلقات الأكثر مشاهدة</span><span lang="en">Most-watched episodes</span></h2>
-      <p class="sub"><span lang="ar">الحلقات التي لاقت أكبر تفاعل.</span><span lang="en">The episodes viewers engaged with most.</span></p>
-      <div class="eps" id="eps">
-        <a class="ep g" href="https://www.youtube.com/shorts/_wm0q9SQb64"><span class="im"><img src="ep/ep20.jpg" alt="" loading="lazy"><span class="rk">#1</span></span><div class="tx"><h3><span lang="ar">زوجٌ مثل شات جي بي تي؟</span><span lang="en">A husband like ChatGPT?</span></h3><p><span lang="ar">تطبيقٌ صُمِّم ليرضيكِ… لا ليكمّلكِ.</span><span lang="en">An app built to please you, not to complete you.</span></p></div></a>
-        <a class="ep g" href="https://www.youtube.com/shorts/5hbil0MABcs"><span class="im"><img src="ep/ep10.jpg" alt="" loading="lazy"><span class="rk">#2</span></span><div class="tx"><h3><span lang="ar">حسن الظن بالله</span><span lang="en">Thinking well of Allah</span></h3><p><span lang="ar">هل الرزق بالشطارة وحدها؟</span><span lang="en">Is provision only about being clever?</span></p></div></a>
-        <a class="ep g" href="https://www.youtube.com/shorts/NbQg6i6ot6s"><span class="im"><img src="ep/ep03.jpg" alt="" loading="lazy"><span class="rk">#3</span></span><div class="tx"><h3><span lang="ar">الحسد</span><span lang="en">Envy</span></h3><p><span lang="ar">لا تعِش خائفًا من أعين الناس.</span><span lang="en">Don’t live in fear of people’s eyes.</span></p></div></a>
-        <a class="ep g" href="https://www.youtube.com/shorts/wPoNkN6GmjQ"><span class="im"><img src="ep/ep15.jpg" alt="" loading="lazy"><span class="rk">#4</span></span><div class="tx"><h3><span lang="ar">أنت فقيرٌ إلى الله</span><span lang="en">You are in need of Allah</span></h3><p><span lang="ar">نجاحك توفيقٌ من الله، لا شطارتك وحدها.</span><span lang="en">Your success is Allah’s help, not your cleverness alone.</span></p></div></a>
-        <a class="ep g" href="https://www.youtube.com/shorts/YMpZa1XhuXw"><span class="im"><img src="ep/ep04.jpg" alt="" loading="lazy"><span class="rk">#5</span></span><div class="tx"><h3><span lang="ar">المؤمن القوي</span><span lang="en">The strong believer</span></h3><p><span lang="ar">صلاةٌ وصيام… وجسدٌ يُعينك عليهما.</span><span lang="en">Prayer and fasting — and a body that helps you keep them.</span></p></div></a>
-      </div>
-      <div class="car-nav"><div class="track"><i id="carBar"></i></div><button type="button" id="carPrev" aria-label="Previous">‹</button><button type="button" id="carNext" aria-label="Next">›</button></div>
     </div>
   </section>
 
@@ -401,7 +402,7 @@
 <script>
   (function(){
     var root=document.documentElement, btn=document.getElementById('langBtn');
-    function set(l){root.lang=l; root.dir=(l==='ar'?'rtl':'ltr'); document.title=(l==='ar'?'عيشها صح | محمد أبو العُلا':'Eishha Sah | Mohamed Abu Al-Ola'); try{localStorage.setItem('lang',l)}catch(e){}}
+    function set(l){root.lang=l; root.dir=(l==='ar'?'rtl':'ltr'); document.title=(l==='ar'?'عيشها صح | محمد أبو العُلا':'Eishha Sah | Mohamed Abu Al-Ola'); try{localStorage.setItem('lang',l)}catch(e){}document.querySelectorAll('.row,.eps').forEach(function(r){r.scrollLeft=0});window.dispatchEvent(new Event('resize'))}
     var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
     var q=new URLSearchParams(location.search).get('lang');
     set(q==='en'||q==='ar'?q:(saved||'ar'));
