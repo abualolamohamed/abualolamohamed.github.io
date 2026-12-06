@@ -66,10 +66,10 @@
   .photo img{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:64% 18%;border-radius:31px}
   .photo::after{content:"";position:absolute;inset:-40px;z-index:-1;border-radius:60px;background:radial-gradient(closest-side,rgba(79,195,247,.35),transparent)}
   .badge{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:20px}
-  .badge.views{bottom:30px;inset-inline-start:-28px}
+  .badge.views{bottom:30px;left:-28px}
   .badge.views b{font-family:'Inter',sans-serif;font-size:1.55rem;color:var(--accent);line-height:1;direction:ltr}
   .badge.views span{font-size:.84rem;color:var(--muted);line-height:1.4}
-  .badge.live{top:30px;inset-inline-end:-28px;border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem}
+  .badge.live{bottom:112px;left:-28px;border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem}
   .badge.live i{width:8px;height:8px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 5px rgba(62,224,122,.2)}
   .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;color:var(--accent);font-weight:700;font-size:.9rem;margin:0 0 6px;background:rgba(79,195,247,.08);box-shadow:inset 0 0 0 1px rgba(79,195,247,.35)}
   .kicker::before{content:"✦"}
@@ -97,7 +97,7 @@
     .hero{padding:26px 0 40px}
     .hg{grid-template-columns:1fr;gap:28px}
     .photo{order:-1;max-width:460px;width:100%;margin:0 auto}
-    .badge.views{inset-inline-start:14px;bottom:20px}.badge.live{inset-inline-end:14px;top:20px}
+    .badge.views{left:14px;bottom:16px}.badge.live{left:14px;bottom:92px}
     .hero .text{text-align:center}.lead{margin-inline:auto}.btns,.feat{justify-content:center}
   }
 
