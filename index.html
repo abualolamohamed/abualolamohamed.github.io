@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://gc.zgo.at 'sha256-BG/z2ONnh+h1dgr0qEMESrw26heTjVkO8coxfAq6Cxc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://eishhasah.goatcounter.com; connect-src 'self' https://eishhasah.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://gc.zgo.at 'sha256-uvrcwub1/H7k9prZ7YGdsD/1bVcn2L9iYNgHFbxVtWA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://eishhasah.goatcounter.com; connect-src 'self' https://eishhasah.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عيشها صح | محمد أبو العُلا</title>
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://eishhasah.com/person.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0a1324; --bg0:#060d1b; --text:#ffffff; --muted:#b0bdd4; --accent:#4FC3F7;
@@ -213,16 +213,131 @@
   .cc .btn{margin-top:auto;width:100%;color:#fff}
   .btn.b-wa{background:#1DA851}.btn.b-ph{background:#2f8fd8}.btn.b-ig{background:linear-gradient(45deg,#FA7E1E,#D62976 55%,#962FBF)}
 
-  footer{padding:30px 0 40px}
-  footer .g{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:18px 24px;border-radius:20px;color:var(--muted);font-size:.9rem}
-  footer a{text-decoration:none}
-  footer a:hover{color:var(--text)}
 
-  .pill{position:fixed;bottom:26px;left:92px;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem}
-  .pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(79,195,247,.2)}
   .fab{position:fixed;bottom:20px;left:20px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   .fab svg{width:30px;height:30px;fill:#fff}
-  @media (max-width:720px){.pill{display:none}}
+
+  /* ===== premium layer (2026-12-06) ===== */
+  /* 2. geometric pattern behind section headings */
+  section>.wrap{position:relative}
+  section>.wrap>.eyeb{position:relative;display:inline-flex;align-items:center;gap:10px}
+  section>.wrap>.eyeb::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+  html[lang=ar] section>.wrap>.eyeb::before{background:linear-gradient(270deg,transparent,var(--accent))}
+  section>.wrap::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-46px;inset-inline-start:-60px;width:420px;height:260px;opacity:.16;
+     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%234FC3F7' stroke-width='1'%3E%3Cpath d='M17.4 17.4h45.2v45.2H17.4z'/%3E%3Cpath d='M17.4 17.4h45.2v45.2H17.4z' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent)}
+
+  /* 1. hadith band */
+  .qband{padding:40px 0}
+  .qb{position:relative;overflow:hidden;text-align:center;padding:64px 40px 54px;border-radius:34px}
+  .qb::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%234FC3F7' stroke-width='1'%3E%3Cpath d='M17.4 17.4h45.2v45.2H17.4z'/%3E%3Cpath d='M17.4 17.4h45.2v45.2H17.4z' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E");background-size:64px;
+     -webkit-mask:radial-gradient(ellipse 60% 80% at 50% 50%,transparent 30%,#000);mask:radial-gradient(ellipse 60% 80% at 50% 50%,transparent 30%,#000)}
+  .qb .orn{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--accent);margin:0 auto 18px;max-width:320px}
+  .qb .orn::before,.qb .orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+  .qb .orn svg{width:30px;height:30px}
+  .qb blockquote{margin:0 auto;max-width:980px;text-wrap:balance;font-family:'Amiri',var(--head);font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.75;color:#f2f9ff}
+  html[lang=en] .qb blockquote{font-family:'Amiri',Georgia,serif;font-style:italic;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.5}
+  .qb blockquote b{color:var(--accent);font-weight:700}
+  .qb cite{display:block;margin-top:18px;font-style:normal;color:var(--muted);font-weight:600;letter-spacing:.03em}
+
+  /* 3. from -> to, big glass cards */
+  .ft{grid-template-columns:repeat(4,1fr);gap:16px}
+  .ft .fc{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:26px 24px 28px;border-radius:26px;transition:transform .3s}
+  .ft .fc:hover{transform:translateY(-4px)}
+  .ft .fc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;color:var(--accent);
+     background:linear-gradient(160deg,rgba(79,195,247,.24),rgba(79,195,247,.04));box-shadow:inset 0 0 0 1px rgba(79,195,247,.4)}
+  .ft .fc .ic svg{width:26px;height:26px}
+  .ft .fc .no{position:absolute;top:20px;inset-inline-end:22px;font-size:.85rem;opacity:.7}
+  .ft .fc .from{font-size:1rem}
+  .ft .fc .arr{display:block;width:2px;height:26px;margin:4px 0 4px 10px;background:linear-gradient(180deg,rgba(79,195,247,.1),var(--accent));position:relative;transform:none}
+  html[lang=ar] .ft .fc .arr{margin:4px 10px 4px 0}
+  .ft .fc .arr::after{content:"";position:absolute;bottom:-2px;left:-4px;border:5px solid transparent;border-top:7px solid var(--accent);border-bottom:0}
+  .ft .fc .to{font-size:1.7rem;line-height:1.3;background:linear-gradient(180deg,#fff,#a9e3fb);-webkit-background-clip:text;background-clip:text;color:transparent}
+  html[lang=en] .ft .fc .to{font-size:1.3rem}
+  @media (max-width:900px){.ft{grid-template-columns:1fr 1fr}}
+  @media (max-width:420px){.ft .fc{padding:20px 16px}.ft .fc .to{font-size:1.35rem}}
+
+  /* 4. platforms */
+  .platforms{grid-template-columns:repeat(4,1fr)}
+  .platforms a.pf{position:relative;overflow:hidden;flex-direction:column;align-items:flex-start;gap:4px;padding:26px 24px 22px;border-radius:26px}
+  .platforms a.pf::after{content:"";position:absolute;z-index:-1;width:180px;height:180px;top:-70px;inset-inline-end:-60px;border-radius:50%;background:var(--c);opacity:.28;filter:blur(40px);transition:opacity .3s}
+  .platforms a.pf:hover::after{opacity:.5}
+  .platforms a.pf .pl2{width:58px;height:58px;border-radius:18px;margin-bottom:16px;box-shadow:0 12px 30px -10px var(--c)}
+  .platforms a.pf .pl2 svg{width:32px;height:32px}
+  .platforms a.pf .nm{font-size:1.25rem;font-weight:800}
+  .platforms a.pf span.h{margin:0;font-size:.92rem}
+  .platforms a.pf .go{margin-top:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font-weight:800;font-size:.9rem;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:background .25s}
+  .platforms a.pf:hover .go{background:var(--c);box-shadow:none}
+  @media (max-width:900px){.platforms{grid-template-columns:1fr 1fr}}
+  @media (max-width:420px){.platforms a.pf{padding:20px 16px 18px}}
+
+  /* 5. about: three value points */
+  .about .intro{margin:0 0 26px;font-size:1.15rem}
+  .vals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .val3{padding:22px;border-radius:20px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+  .val3 .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--accent);margin-bottom:12px;background:rgba(79,195,247,.12);box-shadow:inset 0 0 0 1px rgba(79,195,247,.35)}
+  .val3 .ic svg{width:24px;height:24px}
+  .val3 h3{margin:0 0 4px;font-family:var(--head);font-size:1.3rem;line-height:1.4}
+  html[lang=en] .val3 h3{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:800}
+  .val3 p{margin:0;color:var(--muted);font-size:.98rem}
+  @media (max-width:760px){.vals{grid-template-columns:1fr}.about{padding:26px 20px}}
+
+  /* 6. latest episode spotlight */
+  .spot{max-width:900px;display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center;padding:26px;border-radius:32px;text-decoration:none}
+  .spot .im{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:9/16;box-shadow:0 30px 60px -20px rgba(79,195,247,.45)}
+  .spot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .spot:hover img{transform:scale(1.04)}
+  .spot .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:rgba(10,19,36,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+  .spot .play svg{width:26px;height:26px;fill:#fff;margin-inline-start:3px}
+  html[lang=ar] .spot .play svg{margin:0 0 0 3px}
+  .spot .new{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:.85rem;color:#04202d;background:var(--accent)}
+  .spot .new i{width:7px;height:7px;border-radius:50%;background:#04202d;animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .spot .num{display:block;margin:16px 0 0;color:var(--muted);font-weight:700;letter-spacing:.04em}
+  .spot h3{font-family:var(--head);font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.25;margin:4px 0 22px}
+  html[lang=en] .spot h3{font-family:'Inter',sans-serif;font-weight:800}
+  .spot .btn{pointer-events:none}
+  @media (max-width:700px){.spot{grid-template-columns:1fr;gap:20px;padding:18px;text-align:center}.spot .im{max-width:230px;margin:0 auto}}
+
+  /* testimonials */
+  .tm{columns:3 300px;column-gap:18px}
+  .tq{break-inside:avoid;margin:0 0 18px;padding:30px 28px 24px;border-radius:26px;display:block}
+  .tq .mk{display:block;height:44px;font-family:'Amiri',Georgia,serif;font-size:5rem;line-height:1;color:var(--accent);opacity:.75}
+  .tq p{margin:6px 0 22px;font-family:var(--head);font-size:1.3rem;line-height:1.75;color:#eef5fd}
+  html[lang=en] .tq p{font-family:'Inter',sans-serif;font-size:1.05rem;line-height:1.6}
+  .tq.big p{font-size:1.6rem}
+  html[lang=en] .tq.big p{font-size:1.25rem}
+  .tq footer{display:flex;align-items:center;gap:12px;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.09)}
+  .tq .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#04202d;background:linear-gradient(160deg,#9be0ff,#3ab4ec)}
+  .tq .who{display:block;font-weight:800;line-height:1.3}
+  .tq .src{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem}
+  .tq .src svg{width:16px;height:16px}
+  .tm-note{color:var(--muted);font-size:.85rem;margin-top:4px}
+
+  /* 7. footer */
+  footer.site{padding:40px 0 50px}
+  footer.site .g{display:block;padding:44px 40px 26px;border-radius:32px;color:var(--muted);font-size:.95rem}
+  .fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:34px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .fbrand{font-weight:800;font-size:1.7rem;color:var(--text);text-decoration:none}
+  .fbrand b{color:var(--accent)}
+  .fslo{margin:4px 0 14px;font-family:var(--head);color:var(--accent);font-size:1.2rem}
+  html[lang=en] .fslo{font-family:'Inter',sans-serif;font-weight:700;font-size:1rem}
+  .fgrid h4{margin:0 0 12px;color:var(--text);font-size:1rem}
+  .fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .fgrid a{text-decoration:none;transition:color .2s}
+  .fgrid a:hover{color:var(--text)}
+  .fsoc{display:flex;gap:10px;margin-top:16px}
+  .fsoc a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s}
+  .fsoc a:hover{background:rgba(79,195,247,.2)}
+  .fsoc svg{width:20px;height:20px;fill:#fff}
+  .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:20px;font-size:.88rem}
+  @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}footer.site .g{padding:32px 22px 22px}}
+
+  /* 8. floating button + scroll reveal */
+  .fab{transition:transform .35s,opacity .35s}
+  .fab.hide{opacity:0;transform:scale(.6);pointer-events:none}
+  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  html.js .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -281,9 +396,22 @@
     </div>
   </section>
 
+  <section id="latest" style="padding-top:20px" hidden>
+    <div class="wrap">
+      <span class="eyeb"><span lang="ar">أحدث حلقة</span><span lang="en">Latest episode</span></span>
+      <a class="g spot rv" id="spot" href="https://www.youtube.com/@Eishhasah0">
+        <span class="im"><img id="spotImg" src="" alt=""><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
+        <span class="tx"><span class="new"><i></i><span lang="ar">نزلت حديثًا</span><span lang="en">Just released</span></span>
+          <span class="num" id="spotNum"></span>
+          <h3 id="spotT"></h3>
+          <span class="btn primary"><span lang="ar">شاهد الآن</span><span lang="en">Watch now</span></span></span>
+      </a>
+    </div>
+  </section>
+
   <section id="numbers" style="padding-top:10px">
     <div class="wrap">
-      <div class="g stats">
+      <div class="g stats rv">
         <div class="stat"><b data-count="episodes">0</b><span><span lang="ar">حلقة حتى اليوم</span><span lang="en">episodes so far</span></span></div>
         <div class="stat"><b data-count="15000" data-plus="1" id="views">0</b><span><span lang="ar">مشاهدة</span><span lang="en">views</span></span></div>
         <div class="stat"><b data-count="4">0</b><span><span lang="ar">منصات</span><span lang="en">platforms</span></span></div>
@@ -296,10 +424,25 @@
     <div class="wrap">
       <span class="eyeb"><span lang="ar">نبذة</span><span lang="en">About</span></span>
       <h2><span lang="ar">الإيمان… حين يصير عادة</span><span lang="en">Faith, turned into habit</span></h2>
-      <div class="g about"><p>
-        <span lang="ar">«عيشها صح» مشروعٌ يقدّمه محمد أبو العُلا، يجمع بين الإيمان والعمل: أن تفهم ما قاله الله ورسوله ﷺ، ثم تحوّله إلى عادةٍ في بيتك وعملك وصحتك وعلاقاتك. لا مواعظ طويلة، بل فكرةٌ واضحة في أقل من دقيقة، وخطوةٌ عملية تطبّقها في يومك.</span>
-        <span lang="en">“Live It Right” (Eishha Sah) is a project by Mohamed Abu Al-Ola that brings faith and action together: understand what Allah and His Messenger ﷺ said, then turn it into a habit at home, at work, in your health and in your relationships. No long lectures — one clear idea in under a minute, and one practical step for your day.</span>
-      </p></div>
+      <div class="g about rv">
+        <p class="intro"><span lang="ar">«عيشها صح» مشروعٌ يقدّمه محمد أبو العُلا، يجمع بين الإيمان والعمل: أن تفهم ما قاله الله ورسوله ﷺ، ثم تحوّله إلى عادةٍ في بيتك وعملك وصحتك وعلاقاتك.</span><span lang="en">“Live It Right” (Eishha Sah) is a project by Mohamed Abu Al-Ola that brings faith and action together: understand what Allah and His Messenger ﷺ said, then turn it into a habit at home, at work, in your health and in your relationships.</span></p>
+        <div class="vals">
+          <div class="val3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/></svg></span><h3><span lang="ar">من القرآن والسنّة</span><span lang="en">From the Quran & Sunnah</span></h3><p><span lang="ar">كل فكرة لها أصلٌ من كلام الله أو حديث رسوله ﷺ.</span><span lang="en">Every idea is rooted in the words of Allah or His Messenger ﷺ.</span></p></div>
+          <div class="val3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><h3><span lang="ar">في أقل من دقيقة</span><span lang="en">In under a minute</span></h3><p><span lang="ar">لا مواعظ طويلة؛ فكرةٌ واحدة واضحة تصلك بسرعة.</span><span lang="en">No long lectures: one clear idea that lands fast.</span></p></div>
+          <div class="val3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><h3><span lang="ar">خطوةٌ تطبّقها اليوم</span><span lang="en">A step for today</span></h3><p><span lang="ar">كل حلقة تنتهي بشيءٍ عمليّ تبدأ به من يومك.</span><span lang="en">Each episode ends with something practical to start on today.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="qband">
+    <div class="wrap">
+      <figure class="g qb rv" style="margin:0">
+        <div class="orn"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M17.4 17.4h45.2v45.2H17.4z"/><path d="M17.4 17.4h45.2v45.2H17.4z" transform="rotate(45 40 40)"/></g></svg></div>
+        <blockquote><span lang="ar">«<b>المؤمنُ القويُّ</b> خيرٌ وأحبُّ إلى اللهِ من المؤمنِ الضعيف، وفي كلٍّ خير»</span><span lang="en">“<b>The strong believer</b> is better and more beloved to Allah than the weak believer, and in each there is good.”</span></blockquote>
+        <cite><span lang="ar">رسول الله ﷺ · صحيح مسلم ٢٦٦٤</span><span lang="en">The Prophet ﷺ · Sahih Muslim 2664</span></cite>
+      </figure>
     </div>
   </section>
 
@@ -309,13 +452,13 @@
       <h2><span lang="ar">أربعة محاور… منهجٌ واحد</span><span lang="en">Four themes. One way of life.</span></h2>
       <p class="sub"><span lang="ar">موضوعاتٌ من صميم الحياة اليومية، نتناولها بنور القرآن والسنّة. اضغط على أي حلقة لتشاهدها.</span><span lang="en">Everyday life, seen in the light of the Quran and the Sunnah. Tap any episode to watch it.</span></p>
       <div class="topics">
-        <div class="g topic"><div class="th"><span class="no">01</span><div><h3><span lang="ar">الإيمان والثقة بالله</span><span lang="en">Faith & trust in Allah</span></h3><p><span lang="ar">حسن الظن، والتوكّل، والرضا بالقضاء والقدر.</span><span lang="en">Good opinion of Allah, reliance on Him, and contentment with His decree.</span></p></div></div>
+        <div class="g topic rv"><div class="th"><span class="no">01</span><div><h3><span lang="ar">الإيمان والثقة بالله</span><span lang="en">Faith & trust in Allah</span></h3><p><span lang="ar">حسن الظن، والتوكّل، والرضا بالقضاء والقدر.</span><span lang="en">Good opinion of Allah, reliance on Him, and contentment with His decree.</span></p></div></div>
           <div class="row"><a class="chip ec" data-from="2026-11-15T18:00:00Z" href="https://www.youtube.com/shorts/HUxpCwfje-E"><span class="im"><img src="ep/ep08.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">اعقلها وتوكّل</span><span lang="en">Tie your camel</span></span></a><a class="chip ec" data-from="2026-11-17T18:00:00Z" href="https://www.youtube.com/shorts/5hbil0MABcs"><span class="im"><img src="ep/ep10.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">حسن الظن بالله</span><span lang="en">Thinking well of Allah</span></span></a><a class="chip ec" data-from="2026-11-22T18:00:00Z" href="https://www.youtube.com/shorts/wPoNkN6GmjQ"><span class="im"><img src="ep/ep15.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">إنت غلبان قوي</span><span lang="en">You are in need of Allah</span></span></a><a class="chip ec" data-from="2026-11-25T18:00:00Z" href="https://www.youtube.com/shorts/kueF5QbTlgE"><span class="im"><img src="ep/ep18.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">هيقطع عيشي</span><span lang="en">Fear for your livelihood</span></span></a><a class="chip ec" data-from="2026-11-26T18:00:00Z" href="https://www.youtube.com/shorts/NG5LE73HJe8"><span class="im"><img src="ep/ep19.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">اللي أذاك فادك</span><span lang="en">What hurt you, helped you</span></span></a><a class="chip ec" data-from="2026-12-08T18:00:00Z" href="https://www.youtube.com/shorts/Nqpn-66rFJM"><span class="im"><img src="ep/ep31.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">علم التجهيل</span><span lang="en">Manufactured ignorance</span></span></a></div></div>
-        <div class="g topic"><div class="th"><span class="no">02</span><div><h3><span lang="ar">الانضباط والعادات</span><span lang="en">Discipline & habits</span></h3><p><span lang="ar">الاستمرار، ومقاومة التسويف، وبناء النفس والجسد؛ فالمؤمن القوي خيرٌ وأحبّ إلى الله.</span><span lang="en">Consistency, beating procrastination, and building body and soul — the strong believer is better and more beloved to Allah.</span></p></div></div>
+        <div class="g topic rv"><div class="th"><span class="no">02</span><div><h3><span lang="ar">الانضباط والعادات</span><span lang="en">Discipline & habits</span></h3><p><span lang="ar">الاستمرار، ومقاومة التسويف، وبناء النفس والجسد؛ فالمؤمن القوي خيرٌ وأحبّ إلى الله.</span><span lang="en">Consistency, beating procrastination, and building body and soul — the strong believer is better and more beloved to Allah.</span></p></div></div>
           <div class="row"><a class="chip ec" data-from="2026-11-08T18:00:00Z" href="https://www.youtube.com/shorts/fKTfWa_mME8"><span class="im"><img src="ep/ep01.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">لو ما بتصليش</span><span lang="en">If you don’t pray</span></span></a><a class="chip ec" data-from="2026-11-11T18:00:00Z" href="https://www.youtube.com/shorts/YMpZa1XhuXw"><span class="im"><img src="ep/ep04.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">المؤمن القوي</span><span lang="en">The strong believer</span></span></a><a class="chip ec" data-from="2026-11-12T18:00:00Z" href="https://www.youtube.com/shorts/IzCHHedoHec"><span class="im"><img src="ep/ep05.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">بكرة هبدأ</span><span lang="en">I’ll start tomorrow</span></span></a><a class="chip ec" data-from="2026-11-16T18:00:00Z" href="https://www.youtube.com/shorts/L5DLWcab3WE"><span class="im"><img src="ep/ep09.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">هكمّل</span><span lang="en">I’ll keep going</span></span></a><a class="chip ec" data-from="2026-12-10T18:00:00Z" href="https://www.youtube.com/shorts/bx8GgbVgjN0"><span class="im"><img src="ep/ep33.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">ساعتين على الموبايل</span><span lang="en">Two hours on the phone</span></span></a><a class="chip ec" data-from="2026-12-15T18:00:00Z" href="https://www.youtube.com/shorts/G3D5sWcWN6c"><span class="im"><img src="ep/ep38.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">أنا عصبي</span><span lang="en">I’m hot-tempered</span></span></a><a class="chip ec" data-from="2026-12-17T18:00:00Z" href="https://www.youtube.com/shorts/P8v4PwqDWio"><span class="im"><img src="ep/ep40.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">حق جسمك عليك</span><span lang="en">Your body has a right over you</span></span></a><a class="chip ec" data-from="2026-12-20T18:00:00Z" href="https://www.youtube.com/shorts/xHRxIaJbQEQ"><span class="im"><img src="ep/ep43.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">فكرتك عن نفسك</span><span lang="en">How you see yourself</span></span></a></div></div>
-        <div class="g topic"><div class="th"><span class="no">03</span><div><h3><span lang="ar">الأسرة والعلاقات</span><span lang="en">Family & relationships</span></h3><p><span lang="ar">برّ الوالدين، وتربية الأبناء، والكلمة الطيبة، والثقة بالناس.</span><span lang="en">Honouring parents, raising children, the good word, and trusting people.</span></p></div></div>
+        <div class="g topic rv"><div class="th"><span class="no">03</span><div><h3><span lang="ar">الأسرة والعلاقات</span><span lang="en">Family & relationships</span></h3><p><span lang="ar">برّ الوالدين، وتربية الأبناء، والكلمة الطيبة، والثقة بالناس.</span><span lang="en">Honouring parents, raising children, the good word, and trusting people.</span></p></div></div>
           <div class="row"><a class="chip ec" data-from="2026-11-24T18:00:00Z" href="https://www.youtube.com/shorts/OTZcRQHj4Iw"><span class="im"><img src="ep/ep17.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">قالها هزار</span><span lang="en">Just a joke</span></span></a><a class="chip ec" data-from="2026-11-30T18:00:00Z" href="https://www.youtube.com/shorts/R59fZdrc3ho"><span class="im"><img src="ep/ep23.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">شنطة الرحلة</span><span lang="en">The travel bag</span></span></a><a class="chip ec" data-from="2026-12-02T18:00:00Z" href="https://www.youtube.com/shorts/ciwQBsW4pmc"><span class="im"><img src="ep/ep25.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">قلتها إمتى؟</span><span lang="en">When did you last say it?</span></span></a><a class="chip ec" data-from="2026-12-06T18:00:00Z" href="https://www.youtube.com/shorts/KIOovj0gm7I"><span class="im"><img src="ep/ep29.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">مش كل كلام يترد عليه</span><span lang="en">Not every word deserves a reply</span></span></a><a class="chip ec" data-from="2026-12-07T18:00:00Z" href="https://www.youtube.com/shorts/HL_rrYzPeHM"><span class="im"><img src="ep/ep30.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">مبقتش بثق في حد</span><span lang="en">I don’t trust anyone anymore</span></span></a><a class="chip ec" data-from="2026-12-09T18:00:00Z" href="https://www.youtube.com/shorts/Uwq2Q2KpxgI"><span class="im"><img src="ep/ep32.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">انتي حرة</span><span lang="en">You are free</span></span></a><a class="chip ec" data-from="2026-12-14T18:00:00Z" href="https://www.youtube.com/shorts/ur9ZNZX0mP0"><span class="im"><img src="ep/ep37.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">الصاحب الجدع</span><span lang="en">The loyal friend</span></span></a></div></div>
-        <div class="g topic"><div class="th"><span class="no">04</span><div><h3><span lang="ar">القناعة وسلامة القلب</span><span lang="en">Contentment & a clean heart</span></h3><p><span lang="ar">التحرّر من المقارنة والحسد، والعطاء بيقين.</span><span lang="en">Freedom from comparison and envy, and giving with certainty.</span></p></div></div>
+        <div class="g topic rv"><div class="th"><span class="no">04</span><div><h3><span lang="ar">القناعة وسلامة القلب</span><span lang="en">Contentment & a clean heart</span></h3><p><span lang="ar">التحرّر من المقارنة والحسد، والعطاء بيقين.</span><span lang="en">Freedom from comparison and envy, and giving with certainty.</span></p></div></div>
           <div class="row"><a class="chip ec" data-from="2026-11-10T18:00:00Z" href="https://www.youtube.com/shorts/NbQg6i6ot6s"><span class="im"><img src="ep/ep03.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">الحسد</span><span lang="en">Envy</span></span></a><a class="chip ec" data-from="2026-11-19T18:00:00Z" href="https://www.youtube.com/shorts/7PAq_Vr6Osc"><span class="im"><img src="ep/ep12.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">الزهد</span><span lang="en">Detachment</span></span></a><a class="chip ec" data-from="2026-11-20T18:00:00Z" href="https://www.youtube.com/shorts/luHgm4wiDhI"><span class="im"><img src="ep/ep13.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">اللي في إيدك</span><span lang="en">What’s in your hand</span></span></a><a class="chip ec" data-from="2026-11-29T18:00:00Z" href="https://www.youtube.com/shorts/KkJi6YlXPhc"><span class="im"><img src="ep/ep22.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">عينك</span><span lang="en">Your eye</span></span></a><a class="chip ec" data-from="2026-12-04T18:00:00Z" href="https://www.youtube.com/shorts/Twf05j4WJAA"><span class="im"><img src="ep/ep27.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">ارميه البحر</span><span lang="en">Throw it in the sea</span></span></a><a class="chip ec" data-from="2026-12-11T18:00:00Z" href="https://www.youtube.com/shorts/SzwDkjT3Fws"><span class="im"><img src="ep/ep34.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">سر راحتي بعد ٣٠ حلقة</span><span lang="en">My secret to relief after 30 episodes</span></span></a><a class="chip ec" data-from="2026-12-13T18:00:00Z" href="https://www.youtube.com/shorts/BLcUFiZ6SNc"><span class="im"><img src="ep/ep36.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">مرتبي مبيكفيش</span><span lang="en">My salary isn’t enough</span></span></a><a class="chip ec" data-from="2026-12-16T18:00:00Z" href="https://www.youtube.com/shorts/BEMHUvuc9P0"><span class="im"><img src="ep/ep39.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">ستر ربنا</span><span lang="en">Allah’s covering</span></span></a><a class="chip ec" data-from="2026-12-18T18:00:00Z" href="https://www.youtube.com/shorts/PemS3oAJq54"><span class="im"><img src="ep/ep41.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="t"><span lang="ar">ركّز في حالك</span><span lang="en">Mind your own business</span></span></a></div></div>
       </div>
     </div>
@@ -327,10 +470,10 @@
       <h2><span lang="ar">من… إلى…</span><span lang="en">From… to…</span></h2>
       <p class="sub"><span lang="ar">كل حلقة خطوةٌ صغيرة تنقلك من عادةٍ تُتعبك إلى أخرى تُريحك.</span><span lang="en">Each episode is a small step from a habit that drains you to one that settles you.</span></p>
       <div class="ft">
-        <div class="g"><span class="no">01</span><span class="from"><span lang="ar">من التسويف</span><span lang="en">From procrastination</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الاستمرار</span><span lang="en">to consistency</span></span></div>
-        <div class="g"><span class="no">02</span><span class="from"><span lang="ar">من المقارنة</span><span lang="en">From comparison</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الرضا</span><span lang="en">to contentment</span></span></div>
-        <div class="g"><span class="no">03</span><span class="from"><span lang="ar">من القلق</span><span lang="en">From worry</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى التوكّل</span><span lang="en">to trust in Allah</span></span></div>
-        <div class="g"><span class="no">04</span><span class="from"><span lang="ar">من الكلام</span><span lang="en">From talking</span></span><span class="arr">→</span><span class="to"><span lang="ar">إلى الفعل</span><span lang="en">to doing</span></span></div>
+        <div class="g fc rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="no">01</span><span class="from"><span lang="ar">من التسويف</span><span lang="en">From procrastination</span></span><span class="arr"></span><span class="to"><span lang="ar">إلى الاستمرار</span><span lang="en">to consistency</span></span></div>
+        <div class="g fc rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><span class="no">02</span><span class="from"><span lang="ar">من المقارنة</span><span lang="en">From comparison</span></span><span class="arr"></span><span class="to"><span lang="ar">إلى الرضا</span><span lang="en">to contentment</span></span></div>
+        <div class="g fc rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6c0 4 6 12 6 12s6-8 6-12a6 6 0 0 0-6-6z"/><circle cx="12" cy="9" r="2"/></svg></span><span class="no">03</span><span class="from"><span lang="ar">من القلق</span><span lang="en">From worry</span></span><span class="arr"></span><span class="to"><span lang="ar">إلى التوكّل</span><span lang="en">to trust in Allah</span></span></div>
+        <div class="g fc rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="no">04</span><span class="from"><span lang="ar">من الكلام</span><span lang="en">From talking</span></span><span class="arr"></span><span class="to"><span lang="ar">إلى الفعل</span><span lang="en">to doing</span></span></div>
       </div>
     </div>
   </section>
@@ -339,11 +482,27 @@
     <div class="wrap">
       <span class="eyeb"><span lang="ar">الرحلة</span><span lang="en">The journey</span></span>
       <h2><span lang="ar">خطوةٌ خطوة</span><span lang="en">Step by step</span></h2>
-      <div class="g tl">
+      <div class="g tl rv">
         <div><time>2026-11-08</time><h3><span lang="ar">الحلقة الأولى</span><span lang="en">Episode one</span></h3><p><span lang="ar">«لو ما بتصلّيش… ما تسمعنيش»: بداية «عيشها صح» على أربع منصات.</span><span lang="en">“If you don’t pray… don’t listen to me”: Eishha Sah begins on four platforms.</span></p></div>
         <div><time>2026-11-17</time><h3><span lang="ar">«حسن الظن بالله»</span><span lang="en">“Thinking well of Allah”</span></h3><p><span lang="ar">أكثر حلقاتنا مشاهدةً حتى الآن.</span><span lang="en">Our most-watched episode so far.</span></p></div>
         <div><time>2026-11-22</time><h3><span lang="ar">إطلاق الموقع</span><span lang="en">Website launch</span></h3><p><span lang="ar">بيتٌ واحد يجمع الحلقات والمحاور وطرق التواصل.</span><span lang="en">One home for the episodes, the themes and how to reach us.</span></p></div>
         <div class="now"><time><span lang="ar">الآن</span><span lang="en">Now</span></time><h3><span lang="ar">حلقةٌ كل يوم</span><span lang="en">An episode every day</span></h3><p><span lang="ar">والرحلة مستمرة… الساعة الثامنة مساءً بتوقيت القاهرة.</span><span lang="en">And the journey goes on… at 8:00 PM Cairo time.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="wrap">
+      <span class="eyeb"><span lang="ar">قالوا عن «عيشها صح»</span><span lang="en">What viewers say</span></span>
+      <h2><span lang="ar">كلماتٌ من المتابعين</span><span lang="en">In our viewers’ words</span></h2>
+      <p class="sub"><span lang="ar">من تعليقاتكم الحقيقية على الحلقات.</span><span lang="en">Real comments left on the episodes.</span></p>
+      <div class="tm">
+        <figure class="g tq rv big"><span class="mk">“</span><p><span lang="ar">كل حلقة بنخرج برسالة جديدة ومعنى أعمق… ربنا يجعل تعبك في ميزان حسناتك.</span><span lang="en">Every episode we leave with a new message and a deeper meaning. May Allah reward your effort.</span></p><footer><span class="av">ن</span><span><span class="who"><span lang="ar">نهى</span><span lang="en">Noha</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv "><span class="mk">“</span><p><span lang="ar">كل فيديو ليك بيكون هادف فعلًا، الواحد بيستفيد جدًا… وكلامك مريح.</span><span lang="en">Every video of yours truly has a purpose. I benefit so much, and your words bring calm.</span></p><footer><span class="av">م</span><span><span class="who"><span lang="ar">متابع</span><span lang="en">A viewer</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv "><span class="mk">“</span><p><span lang="ar">استمر… بننتظرك كل يوم ونستفيد بالحلقة. الله يرضى عليك.</span><span lang="en">Keep going. We wait for you every day and benefit from each episode.</span></p><footer><span class="av">ا</span><span><span class="who"><span lang="ar">ابتسام</span><span lang="en">Ebtisam</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv "><span class="mk">“</span><p><span lang="ar">أكتر درس: الاستمرارية؛ لأن البدايات سهلة، لكن الثبات هو التحدي الحقيقي.</span><span lang="en">The biggest lesson: consistency. Starting is easy; staying steady is the real challenge.</span></p><footer><span class="av">ن</span><span><span class="who"><span lang="ar">نهى</span><span lang="en">Noha</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv "><span class="mk">“</span><p><span lang="ar">نصائح غالية… ربنا يوفقك.</span><span lang="en">Precious advice. May Allah grant you success.</span></p><footer><span class="av">م</span><span><span class="who"><span lang="ar">مرام</span><span lang="en">Maram</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv "><span class="mk">“</span><p><span lang="ar">أحلى حاجة نسيبها لولادنا إننا نعلّمهم الطريق لربنا بحب.</span><span lang="en">The best thing we can leave our children is teaching them the way to Allah, with love.</span></p><footer><span class="av">ن</span><span><span class="who"><span lang="ar">نهى</span><span lang="en">Noha</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
       </div>
     </div>
   </section>
@@ -354,10 +513,10 @@
       <h2><span lang="ar">تابعنا</span><span lang="en">Watch & follow</span></h2>
       <p class="sub"><span lang="ar">الحلقات نفسها على كل المنصات؛ اختر الأقرب إليك.</span><span lang="en">The same episodes everywhere — pick the one you use most.</span></p>
       <div class="grid platforms">
-        <a class="g" href="https://www.youtube.com/@Eishhasah0"><span class="pl2" style="background:#FF0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10 8.5v7l6-3.5z"/></svg></span> <span lang="ar">يوتيوب</span><span lang="en">YouTube</span> <span class="h">@Eishhasah0</span></a>
-        <a class="g" href="https://www.instagram.com/eishhasah"><span class="pl2" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg></span> <span lang="ar">إنستغرام</span><span lang="en">Instagram</span> <span class="h">@eishhasah</span></a>
-        <a class="g" href="https://www.tiktok.com/@eishhasah"><span class="pl2" style="background:#000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.5 4h2.3a4 4 0 0 0 3.2 3.2v2.4a6.3 6.3 0 0 1-3.3-1V14a5 5 0 1 1-5-5v2.5a2.5 2.5 0 1 0 2.8 2.5z"/></svg></span> <span lang="ar">تيك توك</span><span lang="en">TikTok</span> <span class="h">@eishhasah</span></a>
-        <a class="g" href="https://www.facebook.com/eishhasah"><span class="pl2" style="background:#1877F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 20v-6.3h2.1l.3-2.5h-2.4V9.7c0-.7.2-1.2 1.2-1.2h1.3V6.3a17 17 0 0 0-1.9-.1c-1.9 0-3.1 1.1-3.1 3.2v1.8H9v2.5h2v6.3z"/></svg></span> <span lang="ar">فيسبوك</span><span lang="en">Facebook</span> <span class="h">@eishhasah</span></a>
+        <a class="g pf rv" style="--c:#FF0000" href="https://www.youtube.com/@Eishhasah0"><span class="pl2" style="background:#FF0000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M10 8.5v7l6-3.5z"/></svg></span><span class="nm"><span lang="ar">يوتيوب</span><span lang="en">YouTube</span></span><span class="h">@Eishhasah0</span><span class="go"><span lang="ar">تابِع ←</span><span lang="en">Follow →</span></span></a>
+        <a class="g pf rv" style="--c:#D62976" href="https://www.instagram.com/eishhasah"><span class="pl2" style="background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg></span><span class="nm"><span lang="ar">إنستغرام</span><span lang="en">Instagram</span></span><span class="h">@eishhasah</span><span class="go"><span lang="ar">تابِع ←</span><span lang="en">Follow →</span></span></a>
+        <a class="g pf rv" style="--c:#25F4EE" href="https://www.tiktok.com/@eishhasah"><span class="pl2" style="background:#000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14.5 4h2.3a4 4 0 0 0 3.2 3.2v2.4a6.3 6.3 0 0 1-3.3-1V14a5 5 0 1 1-5-5v2.5a2.5 2.5 0 1 0 2.8 2.5z"/></svg></span><span class="nm"><span lang="ar">تيك توك</span><span lang="en">TikTok</span></span><span class="h">@eishhasah</span><span class="go"><span lang="ar">تابِع ←</span><span lang="en">Follow →</span></span></a>
+        <a class="g pf rv" style="--c:#1877F2" href="https://www.facebook.com/eishhasah"><span class="pl2" style="background:#1877F2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 20v-6.3h2.1l.3-2.5h-2.4V9.7c0-.7.2-1.2 1.2-1.2h1.3V6.3a17 17 0 0 0-1.9-.1c-1.9 0-3.1 1.1-3.1 3.2v1.8H9v2.5h2v6.3z"/></svg></span><span class="nm"><span lang="ar">فيسبوك</span><span lang="en">Facebook</span></span><span class="h">@eishhasah</span><span class="go"><span lang="ar">تابِع ←</span><span lang="en">Follow →</span></span></a>
       </div>
     </div>
   </section>
@@ -368,15 +527,15 @@
       <h2><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></h2>
       <p class="sub"><span lang="ar">للاستفسارات والتعاون والمحاضرات وجلسات التدريب.</span><span lang="en">For questions, collaborations, talks and coaching sessions.</span></p>
       <div class="contact-grid">
-        <div class="cc g">
+        <div class="cc g rv">
           <div class="cc-head"><span class="tile wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3c-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 2.1.8 2.5.7 3 .6.5 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.3z"/></svg></span><div><h3><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></h3><p class="val">+971 566 422 500</p></div></div>
           <a class="btn b-wa" href="https://wa.me/971566422500?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AA%D9%88%D8%A7%D8%B5%D9%84%D8%AA%20%D9%85%D8%B9%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%C2%AB%D8%B9%D9%8A%D8%B4%D9%87%D8%A7%20%D8%B5%D8%AD%C2%BB"><span lang="ar">راسلني على واتساب</span><span lang="en">Message on WhatsApp</span></a>
         </div>
-        <div class="cc g">
+        <div class="cc g rv">
           <div class="cc-head"><span class="tile ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span><div><h3><span lang="ar">اتصال هاتفي</span><span lang="en">Phone call</span></h3><p class="val">+971 566 422 500</p></div></div>
           <a class="btn b-ph" href="tel:+971566422500"><span lang="ar">اتصل الآن</span><span lang="en">Call now</span></a>
         </div>
-        <div class="cc g">
+        <div class="cc g rv">
           <div class="cc-head"><span class="tile ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg></span><div><h3><span lang="ar">إنستغرام</span><span lang="en">Instagram</span></h3><p class="val">@eishhasah</p></div></div>
           <a class="btn b-ig" href="https://www.instagram.com/eishhasah"><span lang="ar">أرسل رسالة</span><span lang="en">Send a message</span></a>
         </div>
@@ -385,14 +544,34 @@
   </section>
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap"><div class="g">
-    <span><span lang="ar">© ٢٠٢٦ عيشها صح — محمد أبو العُلا</span><span lang="en">© 2026 Eishha Sah — Mohamed Abu Al-Ola</span></span>
-    <a href="privacy.html"><span lang="ar">سياسة الخصوصية</span><span lang="en">Privacy Policy</span></a>
+    <div class="fgrid">
+      <div>
+        <a class="fbrand" href="#top"><span lang="ar">عيشها <b>صح</b></span><span lang="en">Eishha <b>Sah</b></span></a>
+        <p class="fslo"><span lang="ar">إيمانٌ قويّ &amp; شخصيةٌ قويّة</span><span lang="en">Strong faith &amp; strong character</span></p>
+        <p style="margin:0;max-width:340px"><span lang="ar">حلقةٌ جديدة كل يوم، الساعة ٨ مساءً بتوقيت القاهرة.</span><span lang="en">A new episode every day at 8 PM Cairo time.</span></p>
+        <div class="fsoc"><a href="https://www.youtube.com/@Eishhasah0" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://www.instagram.com/eishhasah" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4c2.6 0 2.9 0 4 .1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.3.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9C4 14.9 4 14.6 4 12s0-2.9.1-4C4.2 5.5 5.4 4.2 8 4.1 9.1 4 9.4 4 12 4zm0-2C9.3 2 8.9 2 7.9 2.1 4.3 2.2 2.2 4.3 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg></a><a href="https://www.tiktok.com/@eishhasah" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3h2.6a4.5 4.5 0 0 0 3.6 3.6v2.7a7 7 0 0 1-3.7-1.1V15a5.7 5.7 0 1 1-5.7-5.7v2.8a2.9 2.9 0 1 0 3.2 2.9z"/></svg></a><a href="https://www.facebook.com/eishhasah" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.8.3-1.4 1.4-1.4h1.6V4.5a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.4V21z"/></svg></a></div>
+      </div>
+      <div><h4><span lang="ar">الموقع</span><span lang="en">Explore</span></h4><ul>
+        <li><a href="#episodes"><span lang="ar">الحلقات</span><span lang="en">Episodes</span></a></li>
+        <li><a href="#about"><span lang="ar">نبذة</span><span lang="en">About</span></a></li>
+        <li><a href="#topics"><span lang="ar">المحاور</span><span lang="en">Topics</span></a></li>
+        <li><a href="#voices"><span lang="ar">آراء المتابعين</span><span lang="en">Viewers</span></a></li>
+      </ul></div>
+      <div><h4><span lang="ar">تواصل</span><span lang="en">Contact</span></h4><ul>
+        <li><a href="https://wa.me/971566422500"><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a></li>
+        <li><a href="tel:+971566422500" dir="ltr">+971 566 422 500</a></li>
+        <li><a href="https://www.instagram.com/eishhasah">@eishhasah</a></li>
+      </ul></div>
+    </div>
+    <div class="fbot">
+      <span><span lang="ar">© ٢٠٢٦ عيشها صح — محمد أبو العُلا</span><span lang="en">© 2026 Eishha Sah — Mohamed Abu Al-Ola</span></span>
+      <a href="privacy.html"><span lang="ar">سياسة الخصوصية</span><span lang="en">Privacy Policy</span></a>
+    </div>
   </div></div>
 </footer>
 
-<a class="pill g" href="#contact"><i></i><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></a>
 <a class="fab" href="https://wa.me/971566422500" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 2 6.8L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.2 16 5.2s10.6 4.6 10.6 10.4S21.8 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg></a>
 
 <script type="application/ld+json">
@@ -400,6 +579,7 @@
  "sameAs":["https://www.youtube.com/@Eishhasah0","https://www.instagram.com/eishhasah","https://www.tiktok.com/@eishhasah","https://www.facebook.com/eishhasah"]}
 </script>
 <script>
+  document.documentElement.classList.add('js');
   (function(){
     var root=document.documentElement, btn=document.getElementById('langBtn');
     function set(l){root.lang=l; root.dir=(l==='ar'?'rtl':'ltr'); document.title=(l==='ar'?'عيشها صح | محمد أبو العُلا':'Eishha Sah | Mohamed Abu Al-Ola'); try{localStorage.setItem('lang',l)}catch(e){}document.querySelectorAll('.row,.eps').forEach(function(r){r.scrollLeft=0});window.dispatchEvent(new Event('resize'))}
@@ -423,6 +603,20 @@
       document.getElementById('carNext').addEventListener('click',function(){step(1)});document.getElementById('carPrev').addEventListener('click',function(){step(-1)});
       var upd=function(){var max=c.scrollWidth-c.clientWidth,pos=Math.abs(c.scrollLeft),r=c.clientWidth/c.scrollWidth;bar.style.width=(r*100)+'%';bar.style.transform='translateX('+((getComputedStyle(c).direction==='rtl'?-1:1)*(max>0?pos/max:0)*(1/r-1)*100)+'%)'};
       c.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd()}
+  })();
+  (function(){
+    var now=Date.now(),best=null,bt=0;
+    document.querySelectorAll('a.chip[data-from]').forEach(function(a){var t=Date.parse(a.getAttribute('data-from'));if(t<=now&&t>bt){bt=t;best=a}});
+    if(best){var sp=document.getElementById('spot'),n=Math.floor((bt-Date.parse('2026-11-08T18:00:00Z'))/864e5)+1;
+      sp.href=best.getAttribute('href');document.getElementById('spotImg').src=best.querySelector('img').getAttribute('src');
+      document.getElementById('spotT').innerHTML=best.querySelector('.t').innerHTML;
+      document.getElementById('spotNum').innerHTML='<span lang="ar">الحلقة '+n.toLocaleString('ar-EG')+'</span><span lang="en">Episode '+n+'</span>';
+      document.getElementById('latest').hidden=false}
+    var rv=document.querySelectorAll('.rv');
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});rv.forEach(function(e){io.observe(e)})}
+    else rv.forEach(function(e){e.classList.add('in')});
+    var fab=document.querySelector('.fab'),hot=document.querySelectorAll('#contact,footer.site'),on=new Set();
+    if(fab&&'IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on.add(e.target);else on.delete(e.target)});fab.classList.toggle('hide',on.size>0)});hot.forEach(function(e){io2.observe(e)})}
   })();
 </script>
 <script data-goatcounter="https://eishhasah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
