@@ -148,7 +148,7 @@
     .th{padding:0 20px}
     .row{scrollbar-width:none;padding:2px 20px 4px;scroll-padding:0 20px}
     .row::-webkit-scrollbar{display:none}
-    .ec{width:40vw;max-width:180px}
+    .ec{width:58vw;max-width:260px}
   }
 
   /* from -> to */
@@ -299,11 +299,12 @@
   @media (max-width:700px){.spot{grid-template-columns:1fr;gap:20px;padding:18px;text-align:center}.spot .im{max-width:230px;margin:0 auto}}
 
   /* testimonials */
-  .tm{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
-  @media (max-width:760px){.tm{grid-template-columns:1fr}}
-  .tq{margin:0;padding:30px 28px 24px;border-radius:26px;display:block}
+  .tm{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:18px}
+  @media (max-width:980px){.tm{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.tm{grid-template-columns:1fr}}
+  .tq{margin:0;display:flex;flex-direction:column;padding:30px 28px 24px;border-radius:26px;display:block}
   .tq .mk{display:block;height:44px;font-family:'Amiri',Georgia,serif;font-size:5rem;line-height:1;color:var(--accent);opacity:.75}
-  .tq p{margin:6px 0 22px;font-family:var(--head);font-size:1.3rem;line-height:1.75;color:#eef5fd}
+  .tq p{flex:1;margin:6px 0 22px;font-family:var(--head);font-size:1.3rem;line-height:1.75;color:#eef5fd}
   html[lang=en] .tq p{font-family:'Inter',sans-serif;font-size:1.05rem;line-height:1.6}
   .tq.big p{font-size:1.6rem}
   html[lang=en] .tq.big p{font-size:1.25rem}
@@ -498,11 +499,12 @@
       <h2><span lang="ar">كلماتٌ من المتابعين</span><span lang="en">In our viewers’ words</span></h2>
       <p class="sub"><span lang="ar">من تعليقاتكم الحقيقية على الحلقات.</span><span lang="en">Real comments left on the episodes.</span></p>
       <div class="tm">
-        <figure class="g tq rv"><span class="mk">“</span><p><span lang="ar">كل حلقة بنخرج برسالة جديدة ومعنى أعمق… ربنا يجعل تعبك في ميزان حسناتك.</span><span lang="en">Every episode we leave with a new message and a deeper meaning. May Allah reward your effort.</span></p><footer><span class="av">ن</span><span><span class="who"><span lang="ar">نهى</span><span lang="en">Noha</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
-        <figure class="g tq rv "><span class="mk">“</span><p><span lang="ar">كل فيديو ليك بيكون هادف فعلًا، الواحد بيستفيد جدًا… وكلامك مريح.</span><span lang="en">Every video of yours truly has a purpose. I benefit so much, and your words bring calm.</span></p><footer><span class="av">م</span><span><span class="who"><span lang="ar">متابع</span><span lang="en">A viewer</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
-        <figure class="g tq rv "><span class="mk">“</span><p><span lang="ar">استمر… بننتظرك كل يوم ونستفيد بالحلقة. الله يرضى عليك.</span><span lang="en">Keep going. We wait for you every day and benefit from each episode.</span></p><footer><span class="av">ا</span><span><span class="who"><span lang="ar">ابتسام</span><span lang="en">Ebtisam</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
-        <figure class="g tq rv "><span class="mk">“</span><p><span lang="ar">نصائح غالية… ربنا يوفقك.</span><span lang="en">Precious advice. May Allah grant you success.</span></p><footer><span class="av">م</span><span><span class="who"><span lang="ar">مرام</span><span lang="en">Maram</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
-        
+        <figure class="g tq rv"><span class="mk">“</span><p><span lang="ar">كل حلقة بنخرج برسالة جديدة ومعنى أعمق… ربنا يجعل تعبك في ميزان حسناتك ويوفقك.</span><span lang="en">Every episode we leave with a new message and a deeper meaning. May Allah reward your effort and grant you success.</span></p><footer><span class="av">ن</span><span><span class="who"><span lang="ar">نهى</span><span lang="en">Noha</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv"><span class="mk">“</span><p><span lang="ar">ربنا يوفقك… كل فيديو ليك بيكون هادف فعلًا، الواحد بيستفيد جدًا، وكلامك مريح.</span><span lang="en">May Allah grant you success. Every video of yours truly has a purpose; I benefit so much, and your words bring calm.</span></p><footer><span class="av">م</span><span><span class="who"><span lang="ar">متابع</span><span lang="en">A viewer</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv"><span class="mk">“</span><p><span lang="ar">الله يبارك فيك وفي علمك… أفيد وأفضل محتوى بشوفه.</span><span lang="en">May Allah bless you and your knowledge. The most useful, best content I watch.</span></p><footer><span class="av">م</span><span><span class="who"><span lang="ar">مرام</span><span lang="en">Maram</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv"><span class="mk">“</span><p><span lang="ar">استمر… بننتظرك كل يوم ونستفيد بالحلقة. الله يرضى عليك.</span><span lang="en">Keep going. We wait for you every day and benefit from each episode. May Allah be pleased with you.</span></p><footer><span class="av">ا</span><span><span class="who"><span lang="ar">ابتسام</span><span lang="en">Ebtisam</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv"><span class="mk">“</span><p><span lang="ar">محتواك جميل جدًا يا محمد… شكرًا على نصائحك.</span><span lang="en">Your content is truly beautiful, Mohamed. Thank you for your advice.</span></p><footer><span class="av">ج</span><span><span class="who"><span lang="ar">جوري</span><span lang="en">Joury</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
+        <figure class="g tq rv"><span class="mk">“</span><p><span lang="ar">كل يوم بقولها لأولادي.</span><span lang="en">I say it to my children every single day.</span></p><footer><span class="av">أ</span><span><span class="who"><span lang="ar">أحمد</span><span lang="en">Ahmed</span></span><span class="src"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path fill="#fff" d="M10 9v6l5-3z"/></svg><span lang="ar">تعليق على يوتيوب</span><span lang="en">YouTube comment</span></span></span></footer></figure>
       </div>
     </div>
   </section>
